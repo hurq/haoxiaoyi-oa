@@ -45,10 +45,10 @@
  <p>开放注册 · 自动审核 · 功能全免费，专为中小企业打造。</p>
  <ul>
  <li> <b>考勤打卡</b> GPS围栏 · 灵活班次</li>
- <li> <b>智能薪资</b> 五险 + 个税累计预扣</li>
+ <li> <b>智能薪资</b>五险 + 个税累计预扣</li>
  <li> <b>请假审批 / 备用金 / 员工管理</b></li>
  <li> <b>电子合同 · 资料库 · 权限体系</b></li>
- <li> 数据独立 · HTTPS 加密</li>
+ <li>数据独立 · HTTPS 加密</li>
  </ul>
  </div>
  <div class="right">
@@ -87,7 +87,7 @@
  </div>
  <label class="agree">
  <input type="checkbox" name="agree" value="1" @if(old('agree')) checked @endif>
- <span>我已阅读并同意 <a href="{{ route('site.terms') }}" target="_blank" style="text-decoration:underline">《好小蚁OA系统服务条款》</a> 与 <a href="{{ route('site.privacy') }}" target="_blank" style="text-decoration:underline">《隐私政策》</a>，同意开通企业账户。</span>
+ <span>我已阅读并同意 <a href="{{ route('site.terms') }}" target="_blank" style="text-decoration:underline">《好小蚁OA系统服务条款》</a>与 <a href="{{ route('site.privacy') }}" target="_blank" style="text-decoration:underline">《隐私政策》</a>，同意开通企业账户。</span>
  </label>
  <button class="btn" type="submit">立即免费注册并进入 →</button>
  </form>

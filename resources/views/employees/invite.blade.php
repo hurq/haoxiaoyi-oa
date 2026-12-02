@@ -41,6 +41,6 @@
  try { new QRCode(document.getElementById('qr'), { text:u, width:180, height:180, colorDark:'#0e3a66', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M }); }
  catch(e){ document.getElementById('qr').innerHTML='<div style="color:#c0392b;font-size:12px">二维码生成失败</div>'; }
  })();
- function gpCopy(){ var el=document.getElementById('invUrl'); el.select(); try{ document.execCommand('copy'); }catch(e){} if(navigator.clipboard){ navigator.clipboard.writeText(el.value); } var b=event.target; var t=b.textContent; b.textContent='已复制✓'; setTimeout(function(){b.textContent=t;},1500); }
+ function gpCopy(){ var el=document.getElementById('invUrl'); el.select(); try{ document.execCommand('copy'); }catch(e){} if(navigator.clipboard){ navigator.clipboard.writeText(el.value); } var b=event.target; var t=b.textContent; b.textContent='已复制'; setTimeout(function(){b.textContent=t;},1500); }
 </script>
 @endsection

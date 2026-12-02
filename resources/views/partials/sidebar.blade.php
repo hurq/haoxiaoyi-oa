@@ -1,12 +1,12 @@
 @php
-  $u = request()->user();
-  $unread = $unreadCount ?? 0;
-  $pc = $pendingCounts ?? ['leave'=>0,'patch'=>0,'overtime'=>0];
-  $canSeeTeam = $u->hasPermission('attendance.view') && $u->dataScope() !== 'self';
+ $u = request()->user();
+ $unread = $unreadCount ?? 0;
+ $pc = $pendingCounts ?? ['leave'=>0,'patch'=>0,'overtime'=>0];
+ $canSeeTeam = $u->hasPermission('attendance.view') && $u->dataScope() !== 'self';
 @endphp
 <div class="logo">
-    @if(!empty($brand['logo_path']))<img src="{{ $brand['logo_path'] }}" style="width:30px;height:30px;border-radius:9px;object-fit:cover;">@else<span class="mark">{!! oa_icon('layers',17) !!}</span>@endif
-    {{ $brand['brand_text'] ?? '好小蚁 OA' }}
+ @if(!empty($brand['logo_path']))<img src="{{ $brand['logo_path'] }}" style="width:30px;height:30px;border-radius:9px;object-fit:cover;">@else<span class="mark">{!! oa_icon('layers',17) !!}</span>@endif
+ {{ $brand['brand_text'] ?? '好小蚁 OA' }}
 </div>
 
 <a class="item {{ request()->routeIs('dashboard') ? 'on' : '' }}" href="{{ route('dashboard') }}"><span class="ic">{!! oa_icon('home') !!}</span><span>工作台</span><span></span></a>
@@ -84,19 +84,19 @@
 @endif
 
 <div class="sidefoot">
-    @php $cu = request()->user(); @endphp
-    <a class="sf-user" href="{{ route('profile.show') }}">
-        <span class="sf-avatar">{{ mb_substr($cu->name ?: $cu->phone, 0, 1) }}</span>
-        <span class="sf-name"><b>{{ $cu->name }}</b>@if($cu->is_super_admin) <span class="sf-badge">超管</span>@endif<span class="sf-phone">{{ $cu->phone }}</span></span>
-    </a>
-    <div class="sf-btns">
-        <a class="sf-btn" href="{{ route('profile.show') }}">账号</a>
-        <form method="POST" action="{{ route('logout') }}" style="margin:0;">@csrf<button class="sf-btn sf-out" type="submit">退出</button></form>
-    </div>
-    @if(!empty($brand['copyright']) || !empty($brand['icp_number']))
-    <div class="sf-copy">
-        @if(!empty($brand['copyright'])){{ $brand['copyright'] }}@endif
-        @if(!empty($brand['icp_number'])) · {{ $brand['icp_number'] }}@endif
-    </div>
-    @endif
+ @php $cu = request()->user(); @endphp
+ <a class="sf-user" href="{{ route('profile.show') }}">
+ <span class="sf-avatar">{{ mb_substr($cu->name ?: $cu->phone, 0, 1) }}</span>
+ <span class="sf-name"><b>{{ $cu->name }}</b>@if($cu->is_super_admin) <span class="sf-badge">超管</span>@endif<span class="sf-phone">{{ $cu->phone }}</span></span>
+ </a>
+ <div class="sf-btns">
+ <a class="sf-btn" href="{{ route('profile.show') }}">账号</a>
+ <form method="POST" action="{{ route('logout') }}" style="margin:0;">@csrf<button class="sf-btn sf-out" type="submit">退出</button></form>
+ </div>
+ @if(!empty($brand['copyright']) || !empty($brand['icp_number']))
+ <div class="sf-copy">
+ @if(!empty($brand['copyright'])){{ $brand['copyright'] }}@endif
+ @if(!empty($brand['icp_number'])) · {{ $brand['icp_number'] }}@endif
+ </div>
+ @endif
 </div>

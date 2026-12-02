@@ -65,7 +65,7 @@
  <a class="btn btn-g" style="padding:15px 26px;font-size:16px" href="{{ url('/download') }}">下载源码</a>
  <a class="btn btn-g" style="padding:15px 26px;font-size:16px" href="{{ url('/features') }}">浏览功能</a>
  </div>
- <div class="ticks"><span>✓ 注册即用</span><span>✓ 无需部署</span><span>✓ 手机电脑自适应</span><span>✓ HTTPS 加密</span></div>
+ <div class="ticks"><span>注册即用</span><span>无需部署</span><span>手机电脑自适应</span><span> HTTPS 加密</span></div>
  </div>
 
  <div class="caro" id="caro">
@@ -165,7 +165,7 @@
 
 <section>
  <div class="wrap"><div class="band"><h2>免费开放 · 注册即用 · 源码可下载</h2><p>愿每一家认真做事的公司，都有一套称手的 OA。</p>
- <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn" style="background:#fff;color:var(--g700)" href="{{ url('/register') }}"> 立即免费注册</a><a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)" href="{{ url('/download') }}">下载源码 →</a></div>
+ <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn" style="background:#fff;color:var(--g700)" href="{{ url('/register') }}">立即免费注册</a><a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)" href="{{ url('/download') }}">下载源码 →</a></div>
  </div></div>
 </section>
 

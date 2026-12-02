@@ -25,7 +25,7 @@ $description='福州好小蚁科技有限公司，成立于2019年，专注数�
  <iframe src="{{ $osm }}" style="width:100%;height:100%;border:0;display:block" title="好小蚁科技位置地图 — {{ $site->contact_address }}" loading="lazy"></iframe>
  </div>
  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
- <a class="btn btn-p" style="width:auto;padding:10px 18px" target="_blank" rel="noopener" href="https://api.map.baidu.com/marker?location={{ $bd[0] }},{{ $bd[1] }}&title=好小蚁科技&content={{ urlencode('福州市晋安区东泰禾SOHO C1-630') }}&output=html&src=oa.fzant.com"> 在百度地图查看 / 导航</a>
+ <a class="btn btn-p" style="width:auto;padding:10px 18px" target="_blank" rel="noopener" href="https://api.map.baidu.com/marker?location={{ $bd[0] }},{{ $bd[1] }}&title=好小蚁科技&content={{ urlencode('福州市晋安区东泰禾SOHO C1-630') }}&output=html&src=oa.fzant.com">在百度地图查看 / 导航</a>
  <a class="btn btn-g" style="width:auto;padding:10px 18px" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat={{ $lat }}&mlon={{ $lng }}#map=17/{{ $lat }}/{{ $lng }}">查看卫星/街道图</a>
  <span class="muted" style="font-size:12.5px">坐标：{{ number_format($lng,5) }}, {{ number_format($lat,5) }}（GPS/WGS84，与手机打卡一致）</span>
  </div>

@@ -24,7 +24,7 @@
  <div class="field" style="margin-bottom:8px;"><label class="label">价格标签</label><input class="input" name="price_label" value="{{ $plan->price_label }}" placeholder="¥0 · 永久 / 按需 / 定制"></div>
  </div>
  <div class="field" style="margin-bottom:8px;"><label class="label">一句话说明</label><input class="input" name="tagline" value="{{ $plan->tagline }}"></div>
- <label class="label" style="display:flex;gap:6px;align-items:center;"><input type="checkbox" name="active" value="1" @if($plan->active) checked @endif> 启用该套餐</label>
+ <label class="label" style="display:flex;gap:6px;align-items:center;"><input type="checkbox" name="active" value="1" @if($plan->active) checked @endif>启用该套餐</label>
  </div>
  <div style="text-align:right;">
  <span class="pill pill-ok">{{ count($plan->permissions ?? []) }} 项权限</span>

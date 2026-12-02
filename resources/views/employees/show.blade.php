@@ -5,7 +5,7 @@
 @php $cc = $employee->contractCompliance(); @endphp
 <div class="wrap">
  @can('employee.manage')
- @if($cc==='need_sign')<div class="alert alert-error">⚠ 用工已超1个月仍未签书面合同，存在双倍工资风险（《劳动合同法》第82条），请尽快补签并归档扫描件。</div>
+ @if($cc==='need_sign')<div class="alert alert-error">用工已超1个月仍未签书面合同，存在双倍工资风险（《劳动合同法》第82条），请尽快补签并归档扫描件。</div>
  @elseif($cc==='warn_expiring')<div class="alert alert-warn">合同即将到期，请提前30天续签。</div>@endif
  @endcan
 
@@ -14,8 +14,7 @@
  <span class="pill {{ $employee->status==='onboarded'?'pill-ok':'pill-mut' }}">{{ ['pending'=>'待入职','onboarded'=>'在职','resigned'=>'离职','closed'=>'已关账'][$employee->status] }}</span>
  </div>
  <div class="muted" style="font-size:13px;margin-top:8px;">
- {{ optional($employee->department)->name ?? '未分配' }}｜{{ $employee->position ?? '—' }}｜{{ $employee->phone }}<br>
- 入职 {{ optional($employee->entry_date)->format('Y-m-d') }}｜试用期 {{ $employee->probation_months }}月｜
+ {{ optional($employee->department)->name ?? '未分配' }}｜{{ $employee->position ?? '—' }}｜{{ $employee->phone }}<br>入职 {{ optional($employee->entry_date)->format('Y-m-d') }}｜试用期 {{ $employee->probation_months }}月｜
  社保 {{ $employee->has_social_insurance?'有':'无' }}｜账户 {{ optional($employee->user)->status ?? '—' }}
  </div>
  </div>
@@ -66,8 +65,8 @@
  @foreach(\App\Models\EmployeeFile::TYPES as $k=>$t)<option value="{{ $k }}">{{ $t }}</option>@endforeach
  </select>
  <input type="hidden" name="url" id="efurl">
- <label class="btn btn-ghost" style="width:auto;padding:8px 16px;cursor:pointer;position:relative;display:inline-block;"> 上传文件<input type="file" name="file" id="effile" accept="image/*,application/pdf" style="position:absolute;inset:0;opacity:0;cursor:pointer;" onchange="if(this.files[0])document.getElementById('efname').textContent=this.files[0].name"></label>
- <button type="button" class="btn btn-ghost" style="width:auto;padding:8px 16px;" onclick="openMediaPicker(function(u){document.getElementById('efurl').value=u;document.getElementById('efname').innerHTML='已从图片库选择 ✓';})"> 从图片库选择</button>
+ <label class="btn btn-ghost" style="width:auto;padding:8px 16px;cursor:pointer;position:relative;display:inline-block;">上传文件<input type="file" name="file" id="effile" accept="image/*,application/pdf" style="position:absolute;inset:0;opacity:0;cursor:pointer;" onchange="if(this.files[0])document.getElementById('efname').textContent=this.files[0].name"></label>
+ <button type="button" class="btn btn-ghost" style="width:auto;padding:8px 16px;" onclick="openMediaPicker(function(u){document.getElementById('efurl').value=u;document.getElementById('efname').innerHTML='已从图片库选择 ';})">从图片库选择</button>
  <button class="btn" style="width:auto;padding:8px 16px;">保存存档</button>
  <span id="efname" class="muted" style="font-size:12px;"></span>
  </form>

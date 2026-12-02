@@ -75,7 +75,7 @@
  <input class="input" name="password" type="password" placeholder="至少 6 位" required>
  </div>
  <label class="agree"><input type="checkbox" name="agree" value="1" @if(old('agree')) checked @endif>
- <span>我已阅读并同意 <a href="{{ route('site.terms') }}" target="_blank" style="text-decoration:underline">《好小蚁OA系统服务条款》</a> 与 <a href="{{ route('site.privacy') }}" target="_blank" style="text-decoration:underline">《隐私政策》</a>。</span></label>
+ <span>我已阅读并同意 <a href="{{ route('site.terms') }}" target="_blank" style="text-decoration:underline">《好小蚁OA系统服务条款》</a>与 <a href="{{ route('site.privacy') }}" target="_blank" style="text-decoration:underline">《隐私政策》</a>。</span></label>
  <button class="btn" type="submit">加入并登录 →</button>
  </form>
  @endif

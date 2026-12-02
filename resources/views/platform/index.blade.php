@@ -7,7 +7,7 @@
 
 <div class="row" style="margin-bottom:12px;">
  <div class="label" style="margin:0;">已开通公司（{{ $companies->count() }}）</div>
- <a class="btn btn-ghost" style="width:auto;padding:8px 14px;font-size:14px;" href="{{ route('platform.plans') }}"> 套餐与权限</a>
+ <a class="btn btn-ghost" style="width:auto;padding:8px 14px;font-size:14px;" href="{{ route('platform.plans') }}">套餐与权限</a>
 </div>
 
 <div class="card" style="padding:0;overflow:hidden;">

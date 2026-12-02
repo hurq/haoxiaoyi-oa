@@ -33,8 +33,8 @@
  @endforeach
  <button type="button" class="rte-btn" data-block="h2" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer;">小标题</button>
  <button type="button" class="rte-btn" data-block="p" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer;">正文</button>
- <button type="button" class="rte-btn" onclick="cmsInsertImg()" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer;"> 插图</button>
- <button type="button" class="rte-btn" data-cmd="createLink" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer;">🔗 链接</button>
+ <button type="button" class="rte-btn" onclick="cmsInsertImg()" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer;">插图</button>
+ <button type="button" class="rte-btn" data-cmd="createLink" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer;">链接</button>
  <button type="button" class="rte-btn" data-cmd="removeFormat" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;font-size:13px;cursor:pointer;">清除格式</button>
  </div>
  <div id="rte" contenteditable="true" style="min-height:240px;border:1px solid var(--line);border-radius:0 0 10px 10px;padding:12px;font-size:14px;background:#fff;overflow:auto;">{!! old('body',$a->body) !!}</div>
@@ -54,7 +54,7 @@
  <div class="field"><label class="label">SEO 描述</label><textarea class="input" name="seo_description" rows="2" maxlength="255">{{ old('seo_description',$a->seo_description) }}</textarea></div>
  </details>
  <div class="row" style="margin-bottom:14px">
- <label><input type="checkbox" name="published" value="1" @if(old('published',$a->published)) checked @endif> 立即发布（前台可见并进 sitemap）</label>
+ <label><input type="checkbox" name="published" value="1" @if(old('published',$a->published)) checked @endif>立即发布（前台可见并进 sitemap）</label>
  <label style="width:120px"><span class="label" style="margin:0">排序</span><input class="input" type="number" name="sort" value="{{ old('sort',$a->sort ?? 0) }}" style="width:100px"></label>
  </div>
  <button class="btn" type="submit">{{ $isNew ? '保存并发布' : '保存修改' }}</button>

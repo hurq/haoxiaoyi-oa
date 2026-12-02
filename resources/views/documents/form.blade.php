@@ -28,12 +28,12 @@
  <textarea name="content" id="contentInput" hidden>{!! $doc->secret ? '' : ($doc->content ?? '') !!}</textarea>
  <div class="muted" style="font-size:12px;margin-top:6px;">@if($doc->secret) 敏感内容不回显；留空保存则保持原内容不变。@endif 提交时自动清理危险代码。</div>
  </div>
- <label class="muted" style="font-size:13.5px;"><input type="checkbox" name="secret" value="1" id="secretChk" @if($doc->secret) checked @endif> 敏感（加密存储，仅授权查看）</label>
+ <label class="muted" style="font-size:13.5px;"><input type="checkbox" name="secret" value="1" id="secretChk" @if($doc->secret) checked @endif>敏感（加密存储，仅授权查看）</label>
  <div class="field" style="margin-top:10px;"><label class="label">上传附件</label>
  <input type="hidden" name="file_url" id="file_url">
  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
- <button type="button" class="btn btn-ghost" style="width:auto;padding:8px 14px;" onclick="mpDocPick()"> 从图片库选</button>
- <label class="btn btn-ghost" style="width:auto;padding:8px 14px;cursor:pointer;position:relative;display:inline-block;"> 上传文件<input type="file" name="file" style="position:absolute;inset:0;opacity:0;cursor:pointer;" onchange="if(this.files[0])document.getElementById('fpreview').textContent=this.files[0].name"></label>
+ <button type="button" class="btn btn-ghost" style="width:auto;padding:8px 14px;" onclick="mpDocPick()">从图片库选</button>
+ <label class="btn btn-ghost" style="width:auto;padding:8px 14px;cursor:pointer;position:relative;display:inline-block;">上传文件<input type="file" name="file" style="position:absolute;inset:0;opacity:0;cursor:pointer;" onchange="if(this.files[0])document.getElementById('fpreview').textContent=this.files[0].name"></label>
  <span id="fpreview" class="muted" style="font-size:12px;"></span>
  </div>
  </div>

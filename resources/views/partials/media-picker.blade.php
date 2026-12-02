@@ -2,10 +2,9 @@
 <div id="mpMask" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;">
  <div style="position:absolute;left:50%;top:6%;transform:translateX(-50%);width:min(720px,94vw);max-height:86vh;background:#fff;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;">
  <div style="padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
- <b> 图片库</b>
+ <b>图片库</b>
  <div style="display:flex;gap:8px;align-items:center;">
- <label style="border:1px solid var(--green-200);background:var(--green-50);color:var(--green-700);border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer;position:relative;display:inline-block;">
- 上传新图<input id="mpFile" type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+ <label style="border:1px solid var(--green-200);background:var(--green-50);color:var(--green-700);border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer;position:relative;display:inline-block;">上传新图<input id="mpFile" type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
  </label>
  <button onclick="mpClose()" style="border:0;background:#f3f4f6;border-radius:8px;padding:5px 12px;cursor:pointer;">关闭</button>
  </div>

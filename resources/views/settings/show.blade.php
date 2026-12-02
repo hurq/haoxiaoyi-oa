@@ -55,7 +55,7 @@
 <input type="hidden" name="favicon_path" id="favicon_path" value="{{ $s->favicon_path }}">
 <input type="hidden" name="login_bg_path" id="login_bg_path" value="{{ $s->login_bg_path }}">
 <div class="card">
- <div class="label"> 品牌与外观</div>
+ <div class="label">品牌与外观</div>
  <div class="grid">
  <div class="field"><label class="label">系统名称（登录页大标题）</label><input class="input" name="site_name" value="{{ $s->site_name }}"></div>
  <div class="field"><label class="label">侧栏/顶栏显示名</label><input class="input" name="brand_text" value="{{ $s->brand_text }}"></div>
@@ -186,8 +186,8 @@
 document.querySelectorAll('.brand-pick').forEach(function(box){
  var target=box.dataset.target, prev=box.dataset.prev;
  function render(url){ box.innerHTML = (url?'<img src="'+url+'">':'<div class="muted" style="font-size:13px;">未设置</div>')
- + '<div class="row2"><button type="button" class="mini" data-pick> 从图片库选</button>'
- + '<label class="mini"> 上传<input type="file" accept="image/*" data-up></label>'
+ + '<div class="row2"><button type="button" class="mini" data-pick>从图片库选</button>'
+ + '<label class="mini">上传<input type="file" accept="image/*" data-up></label>'
  + (url?'<button type="button" class="mini" data-clear>清除</button>':'');
  bind(); }
  function bind(){
