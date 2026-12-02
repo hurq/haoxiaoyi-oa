@@ -105,7 +105,7 @@ class SiteCmsTest extends TestCase
     {
         $this->get('/changelog')->assertOk()->assertSee('更新日志');
         $this->get('/download')->assertOk(); // 无实体文件时渲染下载说明页
-        $this->get('/about')->assertOk()->assertSee('export/embed'); // 位置地图
+        $this->get('/about')->assertOk()->assertSee('百度地图导航')->assertSee('高德地图导航'); // 导航入口
     }
 
     public function test_admin_settings_expose_version_and_download_fields(): void
