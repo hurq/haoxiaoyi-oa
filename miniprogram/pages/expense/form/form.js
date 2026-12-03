@@ -1,4 +1,4 @@
-const { api } = require('../../utils/api.js');
+const { api } = require('../../../utils/api.js');
 Page({
   data: {
     cats: {}, catKeys: [], catIdx: 0, catNames: [],
@@ -58,7 +58,7 @@ Page({
     try {
       const r = await api.expenseCreate({ title, category, reason, items: clean });
       wx.showToast({ title: '已提交', icon: 'success' });
-      setTimeout(() => wx.redirectTo({ url: '/pages/expense/detail?id=' + r.id }), 500);
+      setTimeout(() => wx.redirectTo({ url: '/pages/expense/detail/detail?id=' + r.id }), 500);
     } catch (e) { this.setData({ submitting: false }); }
     this.setData({ submitting: false });
   },

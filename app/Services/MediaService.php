@@ -10,10 +10,23 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * 附件上传：按公司设置自动切本地/OSS（S3兼容：阿里云/腾讯云/华为云/七牛S3网关）。
- * 统一入图片库 media，返回可预览 URL。
+ * 安全：以服务端真实探测(finfo)的 MIME 为准，仅放行常见图片与 PDF，并用探测结果重新生成安全扩展名，
+ *       绝不信任客户端提供的扩展名/Content-Type，避免上传 HTML/SVG/PHP 等造成的存储型 XSS 或 RCE。
  */
 class MediaService
 {
+    /** 允许的 真实MIME => 安全扩展名 */
+    private const ALLOW = [
+        'image/jpeg' => 'jpg',
+        'image/pjpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp',
+        'image/gif' => 'gif',
+        'image/bmp' => 'bmp',
+        'image/vnd.microsoft.icon' => 'ico',
+        'application/pdf' => 'pdf',
+    ];
+
     public function upload(UploadedFile $file, string $usage = 'other', ?int $companyId = null, ?int $userId = null): Media
     {
         $cid = $companyId ?: ($userId ? optional(User::find($userId))->company_id : current_company_id());
@@ -23,15 +36,24 @@ class MediaService
             && class_exists(\League\Flysystem\AwsS3V3\AwsS3V3Adapter::class)
             && !empty($s->storage_config['bucket']) && !empty($s->storage_config['key']);
 
-        $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
+        // —— 真实类型探测（服务端，不信任客户端）——
+        $absPath = $file->getRealPath();
+        $finfo = new \finfo(FILEINFO_MIME_TYPE);
+        $realMime = (string) ($absPath ? @$finfo->file($absPath) : '');
+        if (!isset(self::ALLOW[$realMime])) {
+            // SVG / HTML / PHP / 伪装的 Content-Type 一律拒绝
+            throw new UploadRejectedException('仅支持 JPG / PNG / WebP / GIF / BMP / ICO 图片与 PDF 文件');
+        }
+        $ext = self::ALLOW[$realMime];
         $name = date('Ymd') . '/' . bin2hex(random_bytes(8)) . '.' . $ext;
-        $absPath = $file->getRealPath();          // 本地临时绝对路径，可重复读取
-        $mimeGuess = $file->getClientMimeType();
+
+        // 展示名：去路径、去控制字符，限长
+        $display = preg_replace('/[\x00-\x1F\x7F]/u', '', (string) $file->getClientOriginalName());
+        $display = mb_substr(basename($display), 0, 120) ?: ($name);
 
         $disk = 'public';
         if ($wantS3) {
             try {
-                // 用当前公司配置临时覆盖 s3 disk
                 $cfg = $s->storage_config;
                 config([
                     'filesystems.disks.s3.key' => $cfg['key'],
@@ -46,7 +68,6 @@ class MediaService
                 Storage::disk('s3')->putFile(dirname($name), new \Illuminate\Http\File(['path' => $absPath, 'name' => basename($name)]));
                 $disk = 's3';
             } catch (\Throwable $e) {
-                // 云存储失败 → 自动回退本地，保证上传不阻断业务
                 \Illuminate\Support\Facades\Log::warning('s3_upload_fallback: ' . $e->getMessage());
                 Storage::disk('public')->put($name, file_get_contents($absPath));
                 $disk = 'public';
@@ -58,10 +79,10 @@ class MediaService
         return Media::create([
             'company_id' => $cid,
             'user_id' => $userId,
-            'name' => $file->getClientOriginalName(),
+            'name' => $display,
             'path' => $name,
             'disk' => $disk,
-            'mime' => $file->getClientMimeType(),
+            'mime' => $realMime,
             'size' => $file->getSize(),
             'usage' => $usage,
         ]);

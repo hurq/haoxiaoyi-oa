@@ -139,13 +139,14 @@
  .mmenu .mbtns{display:flex;gap:10px;margin-top:14px}
  .mmenu .mbtns .btn{flex:1}
  body.nav-open .mmenu{display:block}
- @media(max-width:900px){.navtoggle{display:inline-flex}.nl{display:none}.nr{display:none}}
+  @media(max-width:900px){.navtoggle{display:inline-flex}.nl{display:none}.nr .btn{padding:7px 14px;font-size:13px}}
+  @media(max-width:430px){.brand .bt{display:none}.nav{gap:6px}.nr .btn{padding:6px 11px;font-size:12.5px}}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap nav">
- <a class="brand" href="{{ url('/') }}"><span class="mk">@if(!empty($site->logo_url))<img src="{{ $site->logo_url }}">@else 蚁 @endif</span>{{ $site->seo_site_name }}</a>
+ <a class="brand" href="{{ url('/') }}"><span class="mk">@if(!empty($site->logo_url))<img src="{{ $site->logo_url }}">@else 蚁 @endif</span><span class="bt">{{ $site->seo_site_name }}</span></a>
  <nav class="nl">
  <a href="{{ url('/') }}" class="{{ request()->is('/')?'on':'' }}">首页</a>
  <a href="{{ url('/features') }}" class="{{ request()->is('features')?'on':'' }}">功能介绍</a>
@@ -155,15 +156,14 @@
  <a href="{{ url('/news') }}" class="{{ request()->is('news*')?'on':'' }}">新闻动态</a>
  <a href="{{ url('/about') }}" class="{{ request()->is('about')?'on':'' }}">关于</a>
  </nav>
- <div class="nr">
- @if($authed)
- <a class="btn btn-p" href="{{ url('/dashboard') }}">进入工作台</a>
- @else
- <a class="navlink-2" href="{{ url('/join') }}" style="font-size:14px;color:var(--ink2);font-weight:600;margin-right:6px;">员工加入</a>
- <a class="btn btn-g" href="{{ url('/login') }}">登录</a>
- <a class="btn btn-p" href="{{ url('/register') }}">免费注册</a>
- @endif
- </div>
+  <div class="nr">
+  @if($authed)
+  <a class="btn btn-p" href="{{ url('/dashboard') }}">进入工作台</a>
+  @else
+  <a class="btn btn-g" href="{{ url('/login') }}">登录</a>
+  <a class="btn btn-p" href="{{ url('/register') }}">免费注册</a>
+  @endif
+  </div>
   <button class="navtoggle" aria-label="菜单" onclick="document.body.classList.toggle('nav-open')">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:22px;height:22px"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
@@ -177,15 +177,14 @@
  <a class="mlink {{ request()->is('changelog')?'on':'' }}" href="{{ url('/changelog') }}">更新日志</a>
  <a class="mlink {{ request()->is('news*')?'on':'' }}" href="{{ url('/news') }}">新闻动态</a>
  <a class="mlink {{ request()->is('about')?'on':'' }}" href="{{ url('/about') }}">关于</a>
- @if($authed)
- <div class="mbtns"><a class="btn btn-p" href="{{ url('/dashboard') }}">进入工作台</a></div>
- @else
- <div class="mbtns">
- <a class="btn btn-g" href="{{ url('/login') }}">登录</a>
- <a class="btn btn-p" href="{{ url('/register') }}">免费注册</a>
- </div>
- <a class="mlink" style="border:0;text-align:center;padding-top:12px" href="{{ url('/join') }}">已有企业？作为员工加入 →</a>
- @endif
+  @if($authed)
+  <div class="mbtns"><a class="btn btn-p" href="{{ url('/dashboard') }}">进入工作台</a></div>
+  @else
+  <div class="mbtns">
+  <a class="btn btn-g" href="{{ url('/login') }}">登录</a>
+  <a class="btn btn-p" href="{{ url('/register') }}">免费注册</a>
+  </div>
+  @endif
  </div>
  </div>
 </header>
@@ -208,14 +207,13 @@
  <a href="{{ url('/changelog') }}">更新日志</a>
  <a href="{{ url('/news') }}">新闻动态</a>
  </div>
- <div>
- <h5>开始使用</h5>
- <a href="{{ url('/register') }}">免费注册</a>
- <a href="{{ url('/download') }}">下载源码</a>
- <a href="{{ url('/join') }}">员工加入企业</a>
- <a href="{{ url('/login') }}">登录</a>
- <a href="{{ url('/about') }}">关于我们</a>
- </div>
+  <div>
+  <h5>开始使用</h5>
+  <a href="{{ url('/register') }}">免费注册</a>
+  <a href="{{ url('/download') }}">下载源码</a>
+  <a href="{{ url('/login') }}">登录</a>
+  <a href="{{ url('/about') }}">关于我们</a>
+  </div>
  <div>
  <h5>帮助 · {{ $site->organization_name }}</h5>
  <a href="{{ url('/guide') }}">使用指南</a>

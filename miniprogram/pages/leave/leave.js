@@ -7,5 +7,5 @@ Page({
     this.setData({ loading: true });
     try { const d = await api.leaves(); this.setData({ list: d, loading: false }); } catch (e) { this.setData({ loading: false }); }
   },
-  goForm() { wx.navigateTo({ url: '/pages/leave/form' }); },
+  goForm() { wx.navigateTo({ url: '/pages/leave/form/form' }); },
 });

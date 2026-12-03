@@ -1,4 +1,4 @@
-const { api } = require('../../utils/api.js');
+const { api } = require('../../../utils/api.js');
 Page({
   data: { claim: null, loading: true, id: 0 },
   onLoad(q) { this.setData({ id: +q.id }); this.load(); },

@@ -47,10 +47,10 @@ Route::post('/join/{code}', [JoinController::class, 'store'])->name('join.store'
 // 认证
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
-    Route::post('/login', [LoginController::class, 'login'])->name('login.post');
+    Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:10,1')->name('login.post');
     // 开放自助注册（自动审核开户）
     Route::get('/register', [RegisterController::class, 'show'])->name('register');
-    Route::post('/register', [RegisterController::class, 'store'])->name('register.post');
+    Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:8,1')->name('register.post');
 });
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 

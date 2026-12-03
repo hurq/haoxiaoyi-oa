@@ -1,4 +1,4 @@
-const { api } = require('../../utils/api.js');
+const { api } = require('../../../utils/api.js');
 Page({
   data: { date: '', type: 'in', time: '09:00', reason: '', submitting: false },
   onLoad() { this.setData({ date: new Date().toISOString().slice(0,10) }); },

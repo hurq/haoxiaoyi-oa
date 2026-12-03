@@ -28,6 +28,14 @@ return Application::configure(basePath: dirname(__DIR__))
             return redirect()->route('login')->with('warning', '页面已过期或登录状态失效，请重新登录后再试');
         });
 
+        // 上传被安全策略拒绝（非白名单类型）→ 友好提示
+        $exceptions->render(function (\App\Services\UploadRejectedException $e, \Illuminate\Http\Request $request) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json(['code' => 4007, 'msg' => $e->getMessage(), 'data' => null], 200);
+            }
+            return back()->withInput()->withErrors(['file' => $e->getMessage()]);
+        });
+
         // 统一 API 错误响应体
         $exceptions->render(function (\Illuminate\Validation\ValidationException $e, \Illuminate\Http\Request $request) {
             if ($request->is('api/*')) {

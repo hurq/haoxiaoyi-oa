@@ -24,6 +24,6 @@ Page({
       this.setData({ list, stats, loading: false });
     } catch (e) { this.setData({ loading: false }); }
   },
-  goDetail(e) { wx.navigateTo({ url: '/pages/expense/detail?id=' + e.currentTarget.dataset.id }); },
-  goCreate() { wx.navigateTo({ url: '/pages/expense/form' }); },
+  goDetail(e) { wx.navigateTo({ url: '/pages/expense/detail/detail?id=' + e.currentTarget.dataset.id }); },
+  goCreate() { wx.navigateTo({ url: '/pages/expense/form/form' }); },
 });

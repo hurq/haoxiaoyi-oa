@@ -126,11 +126,18 @@ class DocumentController extends Controller
             $doc->file_mime = $m->mime;
             $doc->file_size = $m->size;
         } elseif ($request->input('file_url')) {
-            // 来自图片库选择
-            $doc->file_path = $request->input('file_url');
-            $doc->file_name = basename($doc->file_path);
-            $doc->file_mime = str_ends_with(strtolower($doc->file_path), '.pdf') ? 'application/pdf' : 'image/png';
-            $doc->file_size = 0;
+            // 来自图片库选择：仅接受站内 /storage 或 http(s) 资源，拒绝 javascript: 等危险协议
+            $url = trim((string) $request->input('file_url'));
+            $ok = str_starts_with($url, '/storage/') || preg_match('#^https?://#i', $url);
+            if (!$ok) {
+                $url = '';
+            }
+            if ($url !== '') {
+                $doc->file_path = $url;
+                $doc->file_name = basename(parse_url($url, PHP_URL_PATH) ?: $url);
+                $doc->file_mime = str_ends_with(strtolower($url), '.pdf') ? 'application/pdf' : 'image/png';
+                $doc->file_size = 0;
+            }
         }
 
         // 内容按 secret 加密存储；富文本做白名单消毒。敏感项留空 = 保持原内容
