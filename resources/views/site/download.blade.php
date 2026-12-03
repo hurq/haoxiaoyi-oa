@@ -16,9 +16,9 @@ $description='免费下载好小蚁OA系统完整源码，含 Laravel 项目、�
  <div>完整 Laravel 项目源码（app / routes / resources / config）</div>
  <div>全部数据库迁移与初始化数据（含角色权限、假种、部门）</div>
  <div> 100+ 自动化测试用例，交付即全绿</div>
- <div> HTTPS 部署方案与宝塔/Nginx 上线说明</div>
- <div>规范化 REST API，便于对接公众号 / 小程序 / 企业微信</div>
- <div>牛油果绿 H5 自适应界面，品牌可自定义</div>
+  <div>生产部署方案与宝塔/Nginx 上线说明</div>
+  <div>规范化 REST API，便于对接公众号 / 小程序 / 企业微信</div>
+  <div>H5 移动自适应界面，品牌与配色可自定义</div>
  </div>
 
  <div style="margin-top:20px;background:var(--g50);border:1px solid var(--g100);border-radius:12px;padding:14px;font-size:13.5px;color:var(--ink2)">也可 <a href="{{ url('/register') }}" style="font-weight:700">免费注册在线版</a>，无需部署、即刻使用；下载源码后可自由私有化部署。查看 <a href="{{ url('/changelog') }}" style="font-weight:700">更新日志 →</a>

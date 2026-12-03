@@ -65,7 +65,7 @@
  <a class="btn btn-g" style="padding:15px 26px;font-size:16px" href="{{ url('/download') }}">下载源码</a>
  <a class="btn btn-g" style="padding:15px 26px;font-size:16px" href="{{ url('/features') }}">浏览功能</a>
  </div>
- <div class="ticks"><span>注册即用</span><span>无需部署</span><span>手机电脑自适应</span><span> HTTPS 加密</span></div>
+  <div class="ticks"><span>注册即用</span><span>无需部署</span><span>手机电脑自适应</span><span>数据独立隔离</span></div>
  </div>
 
  <div class="caro" id="caro">

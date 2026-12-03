@@ -132,7 +132,7 @@
  @media(max-width:900px){.caro .cap h2{font-size:22px}.caro .cap p{font-size:13.5px}.caro .cap{padding:28px 20px 22px}}
  @media(max-width:900px){.feats,.list-grid{grid-template-columns:1fr 1fr}.nl{display:none}footer .fg{grid-template-columns:1fr 1fr}}
  @media(max-width:560px){section{padding:46px 0}.feats,.list-grid{grid-template-columns:1fr}.sh h1,.sh h2{font-size:25px}.band h2{font-size:24px}footer .fg{grid-template-columns:1fr}}
- .navtoggle{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;width:40px;height:40px;font-size:20px;line-height:1;cursor:pointer;color:var(--g700);align-items:center;justify-content:center}
+  .navtoggle{display:none;border:1px solid var(--g100);background:var(--g50);border-radius:9px;width:42px;height:42px;cursor:pointer;color:var(--g700);align-items:center;justify-content:center}
  .mmenu{display:none;border-top:1px solid var(--line);margin:0 -22px;padding:6px 22px 14px}
  .mmenu a.mlink{display:block;padding:11px 2px;border-bottom:1px solid var(--line);color:var(--ink2);font-weight:600;font-size:15px;text-decoration:none}
  .mmenu a.mlink.on{color:var(--g700)}
@@ -164,7 +164,9 @@
  <a class="btn btn-p" href="{{ url('/register') }}">免费注册</a>
  @endif
  </div>
- <button class="navtoggle" aria-label="菜单" onclick="document.body.classList.toggle('nav-open')"></button>
+  <button class="navtoggle" aria-label="菜单" onclick="document.body.classList.toggle('nav-open')">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:22px;height:22px"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
  </div>
  <div class="wrap">
  <div class="mmenu" id="mmenu">
