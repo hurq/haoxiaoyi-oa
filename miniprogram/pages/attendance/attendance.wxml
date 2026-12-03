@@ -1,0 +1,30 @@
+<wxs module="fmt">
+module.exports.statusText = function(s){var m={normal:'正常',late:'迟到',early:'早退',absent:'缺勤',rest:'休息',leave:'请假',holiday:'休息'};return m[s]||s||'';};
+module.exports.pillClass = function(s){var m={normal:'pill-ok',late:'pill-warn',early:'pill-warn',absent:'pill-bad',rest:'pill-mut',leave:'pill-warn',holiday:'pill-mut'};return m[s]||'pill-mut';};
+</wxs>
+
+<view class="wrap">
+  <view class="card">
+    <view class="row between">
+      <view class="link" bindtap="prev">‹ 上月</view>
+      <text class="strong">{{month}}</text>
+      <view class="link" bindtap="next">下月 ›</view>
+    </view>
+    <view wx:if="{{stat}}" class="row between" style="margin-top:14rpx;font-size:24rpx;">
+      <text>出勤 {{stat.work}}</text><text class="warn">迟到 {{stat.late}}</text><text class="warn">早退 {{stat.early}}</text><text class="bad">缺勤 {{stat.absent}}</text><text class="leave">请假 {{stat.leave}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:else class="card">
+    <view class="card-title">每日记录</view>
+    <view wx:for="{{days}}" wx:key="date" class="item-line">
+      <view>{{item.date.slice(5)}}</view>
+      <view class="grow" style="margin-left:16rpx;">
+        <view class="muted" style="font-size:22rpx;">{{item.first_in||'—'}} → {{item.last_out||'—'}} · {{item.work_minutes}} 分钟</view>
+      </view>
+      <text class="pill {{fmt.pillClass(item.status)}}">{{fmt.statusText(item.status)}}</text>
+    </view>
+    <view wx:if="{{days.length===0}}" class="empty">本月暂无记录</view>
+  </view>
+</view>

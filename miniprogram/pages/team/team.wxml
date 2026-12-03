@@ -1,0 +1,24 @@
+<wxs module="fmt">
+module.exports.statusText = function(s){var m={normal:'正常',late:'迟到',early:'早退',absent:'缺勤',rest:'休息',leave:'请假',holiday:'休息'};return m[s]||'未打卡';};
+module.exports.pillClass = function(s){var m={normal:'pill-ok',late:'pill-warn',early:'pill-warn',absent:'pill-bad',rest:'pill-mut',leave:'pill-warn',holiday:'pill-mut'};return m[s]||'pill-mut';};
+</wxs>
+<view class="wrap">
+  <view class="card">
+    <view class="row between"><text class="strong">团队出勤</text>
+      <picker mode="date" value="{{date}}" bindchange="onDate"><text class="link">{{date}} ▾</text></picker>
+    </view>
+    <view class="muted" style="font-size:24rpx;margin-top:8rpx;">共 {{items.length}} 人 · 按状态排序</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:else class="card">
+    <view wx:for="{{items}}" wx:key="employee_id" class="item-line">
+      <view class="grow">
+        <view class="strong" style="font-size:28rpx;">{{item.name}}</view>
+        <view class="muted" style="font-size:22rpx;">{{item.position||''}} · {{item.first_in||'—'}} → {{item.last_out||'—'}}</view>
+      </view>
+      <text class="pill {{fmt.pillClass(item.status)}}">{{fmt.statusText(item.status)}}</text>
+    </view>
+    <view wx:if="{{items.length===0}}" class="empty">该日期无员工数据</view>
+  </view>
+</view>

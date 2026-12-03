@@ -1,0 +1,63 @@
+<wxs module="fmt">
+module.exports.statusText = function(s){
+  var m = {normal:'正常',late:'迟到',early:'早退',absent:'缺勤',rest:'休息',leave:'请假',holiday:'休息'};
+  return m[s] || s || '';
+};
+module.exports.pillClass = function(s){
+  var m = {normal:'pill-ok',late:'pill-warn',early:'pill-warn',absent:'pill-bad',rest:'pill-mut',leave:'pill-warn',holiday:'pill-mut'};
+  return m[s] || 'pill-mut';
+};
+module.exports.n = function(v){ return v==null?'':v; };
+</wxs>
+
+<view class="wrap">
+  <view class="user-card">
+    <view class="row between">
+      <view>
+        <view class="uname">{{user.name}}</view>
+        <view class="muted" style="font-size:24rpx;margin-top:6rpx;">{{user.no}} {{user.position?('· '+user.position):''}}</view>
+      </view>
+      <view style="text-align:right;">
+        <view class="clock">{{now}}</view>
+        <view class="muted" style="font-size:22rpx;">{{today.date || today.work_date || ''}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card punch-card">
+    <view class="row between" style="margin-bottom:16rpx;">
+      <view>
+        <view class="ct">今日打卡</view>
+        <view class="muted" style="font-size:24rpx;">下次：<text style="color:#0958d9;">{{today.next_punch==='out'?'下班':'上班'}}</text> · 已打卡 {{(today.punches||[]).length}} 次</view>
+      </view>
+      <view class="status-pill"><text class="pill {{fmt.pillClass(today.status)}}">{{fmt.statusText(today.status)}}</text></view>
+    </view>
+    <view class="muted" style="font-size:24rpx;margin-bottom:14rpx;">上班 {{n=today.first_in}} 　下班 {{n=today.last_out}}　工时 {{today.work_minutes||0}} 分钟</view>
+    <button class="btn big-punch" bindtap="doPunch" loading="{{punching}}">
+      {{today.next_punch==='out'?'下 班 打 卡':'上 班 打 卡'}}
+    </button>
+  </view>
+
+  <view class="card">
+    <view class="card-title">常用功能</view>
+    <view class="grid">
+      <view class="cell" bindtap="go" data-url="/pages/attendance/attendance"><view class="ci">勤</view>我的考勤</view>
+      <view class="cell" bindtap="go" data-url="/pages/leave/leave"><view class="ci">假</view>请假</view>
+      <view class="cell" bindtap="go" data-url="/pages/overtime/overtime"><view class="ci">加</view>加班</view>
+      <view class="cell" bindtap="go" data-url="/pages/patch/patch"><view class="ci">补</view>补卡</view>
+      <view class="cell" bindtap="go" data-url="/pages/payslip/payslip"><view class="ci">薪</view>工资条</view>
+      <view class="cell" bindtap="goTab" data-url="/pages/expense/expense"><view class="ci">报</view>报销</view>
+      <view class="cell" wx:if="{{caps.team}}" bindtap="go" data-url="/pages/team/team"><view class="ci">团</view>团队考勤</view>
+      <view class="cell" wx:if="{{caps.approve}}" bindtap="goTab" data-url="/pages/approvals/approvals"><view class="ci">审</view>审批中心</view>
+      <view class="cell" bindtap="goTab" data-url="/pages/messages/messages"><view class="ci">讯</view>消息</view>
+    </view>
+  </view>
+
+  <view wx:if="{{caps.approve && (pending.leave+pending.patch+pending.overtime+pending.expense)>0}}" class="card">
+    <view class="row between" bindtap="goTab" data-url="/pages/approvals/approvals">
+      <view class="card-title" style="margin:0;">你有待办审批</view>
+      <text class="muted">查看 →</text>
+    </view>
+    <view class="muted" style="margin-top:12rpx;">请假 {{pending.leave}} · 补卡 {{pending.patch}} · 加班 {{pending.overtime}} · 报销 {{pending.expense}}</view>
+  </view>
+</view>

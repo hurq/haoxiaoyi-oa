@@ -1,0 +1,16 @@
+<wxs module="fmt">
+module.exports.pillClass = function(s){var m={pending:'pill-warn',approved:'pill-ok',rejected:'pill-bad'};return m[s]||'pill-mut';};
+</wxs>
+<view class="wrap">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view class="row between">
+      <text class="strong">{{item.date}} {{item.start}}-{{item.end}}</text>
+      <text class="pill {{fmt.pillClass(item.status)}}">{{item.status==='pending'?'待审批':item.status==='approved'?'已通过':item.status==='rejected'?'已驳回':'已撤销'}}</text>
+    </view>
+    <view class="muted" style="font-size:26rpx;margin:8rpx 0;">{{item.hours}} 小时 · {{item.settlement === 'pay' ? '计加班费' : '转调休'}}</view>
+    <view class="reason">{{item.reason}}</view>
+  </view>
+  <view wx:if="{{!loading && list.length===0}}" class="empty">还没有加班记录</view>
+</view>
+<view class="fab" bindtap="goForm">申请加班</view>

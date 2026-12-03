@@ -1,0 +1,39 @@
+<wxs module="fmt">
+module.exports.pillClass = function(s){
+  var m = {pending:'pill-warn',approved:'pill-warn',paid:'pill-ok',rejected:'pill-bad',canceled:'pill-mut'};
+  return m[s] || 'pill-mut';
+};
+</wxs>
+
+<view class="wrap">
+  <view wx:if="{{stats}}" class="card">
+    <view class="card-title">本月概览</view>
+    <view class="row between">
+      <view style="text-align:center;flex:1;"><view class="big-num">{{stats.count}}</view><view class="muted" style="font-size:22rpx;">本月报销</view></view>
+      <view style="text-align:center;flex:1;"><view class="big-num" style="color:#d46b08;">{{stats.pending+stats.approved}}</view><view class="muted" style="font-size:22rpx;">流程中</view></view>
+      <view style="text-align:center;flex:1;"><view class="big-num" style="color:#389e0d;">¥{{stats.paid_amount}}</view><view class="muted" style="font-size:22rpx;">已支付</view></view>
+    </view>
+  </view>
+
+  <view wx:if="{{tabs.length>1}}" class="seg">
+    <view wx:for="{{tabs}}" wx:key="k" class="s {{tab===item.k?'on':''}}" bindtap="setTab" data-k="{{item.k}}">{{item.v}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="row between">
+      <text class="strong">{{item.title}}</text>
+      <text class="pill {{fmt.pillClass(item.status)}}">{{item.status_name}}</text>
+    </view>
+    <view class="row between" style="margin-top:14rpx;">
+      <view class="muted" style="font-size:24rpx;">{{item.bill_no}} · {{item.category_name}}{{tab!=='mine'?(' · '+item.employee_name):''}}</view>
+      <text class="amount">¥{{item.total_amount}}</text>
+    </view>
+    <view class="muted" style="font-size:22rpx;margin-top:10rpx;">{{item.created_at}}</view>
+  </view>
+
+  <view wx:if="{{!loading && list.length===0}}" class="empty">暂无报销单</view>
+</view>
+
+<view class="fab" bindtap="goCreate">新建报销</view>

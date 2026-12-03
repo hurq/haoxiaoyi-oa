@@ -1,0 +1,22 @@
+<view class="hero">
+  <view class="hero-inner">
+    <view class="brand">好小蚁OA</view>
+    <view class="sub">考勤 · 假勤 · 薪资 · 报销</view>
+  </view>
+</view>
+
+<view class="wrap">
+  <view class="card">
+    <view class="card-title">账号登录</view>
+    <view class="field">
+      <text class="label">手机号</text>
+      <input class="input" type="number" maxlength="11" value="{{phone}}" bindinput="onPhone" placeholder="企业成员手机号" />
+    </view>
+    <view class="field">
+      <text class="label">密码</text>
+      <input class="input" password value="{{password}}" bindinput="onPwd" placeholder="登录密码" />
+    </view>
+    <button class="btn" bindtap="doLogin" loading="{{loading}}">登 录</button>
+    <view class="tip">还没有账号？<text class="link" bindtap="goRegister">免费注册开通 →</text></view>
+  </view>
+</view>

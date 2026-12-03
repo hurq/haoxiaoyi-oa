@@ -1,0 +1,40 @@
+<view class="wrap">
+  <view class="card">
+    <view class="field">
+      <text class="label">报销事由 *</text>
+      <input class="input" value="{{title}}" bindinput="onTitle" placeholder="例如：上海客户拜访差旅" maxlength="120" />
+    </view>
+    <view class="field">
+      <text class="label">费用类型 *</text>
+      <picker range="{{catNames}}" value="{{catIdx}}" bindchange="onCat">
+        <view class="input picker-view">{{catNames[catIdx]}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="label">备注（可选）</text>
+      <textarea class="input" value="{{reason}}" bindinput="onReason" maxlength="1000" auto-height />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between" style="margin-bottom:12rpx;">
+      <view class="card-title" style="margin:0;">费用明细</view>
+      <view class="link" bindtap="addItem">+ 添加一行</view>
+    </view>
+    <view wx:for="{{items}}" wx:key="index" class="item-box">
+      <view class="row gap">
+        <picker mode="date" value="{{item.date}}" data-idx="{{index}}" bindchange="onItemDate" class="grow">
+          <view class="input sm">{{item.date || '选择日期'}}</view>
+        </picker>
+        <picker range="{{catNames}}" value="{{item.catIdx}}" data-idx="{{index}}" bindchange="onItemCat" class="sm">
+          <view class="input sm">{{catNames[item.catIdx]}}</view>
+        </picker>
+        <view class="del" wx:if="{{items.length>1}}" bindtap="delItem" data-idx="{{index}}">×</view>
+      </view>
+      <input class="input sm" type="digit" placeholder="金额" value="{{item.amount}}" data-idx="{{index}}" data-key="amount" bindinput="onItemField" style="margin-top:10rpx;"/>
+      <input class="input sm" placeholder="说明（如：高铁票 上海-杭州）" value="{{item.remark}}" data-idx="{{index}}" data-key="remark" bindinput="onItemField" style="margin-top:10rpx;"/>
+    </view>
+  </view>
+
+  <button class="btn" bindtap="submit" loading="{{submitting}}">提交报销</button>
+</view>

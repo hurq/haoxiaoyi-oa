@@ -1,0 +1,20 @@
+<view class="wrap">
+  <view class="card">
+    <view class="field"><text class="label">补卡日期</text>
+      <picker mode="date" value="{{date}}" bindchange="onD"><view class="input">{{date}}</view></picker>
+    </view>
+    <view class="field"><text class="label">类型</text>
+      <radio-group class="row gap" bindchange="onT">
+        <label class="rad"><radio value="0" checked="{{type==='in'}}" color="#1677ff"/> 上班</label>
+        <label class="rad"><radio value="1" checked="{{type==='out'}}" color="#1677ff"/> 下班</label>
+      </radio-group>
+    </view>
+    <view class="field"><text class="label">补卡时间</text>
+      <picker mode="time" value="{{time}}" bindchange="onTime"><view class="input">{{time}}</view></picker>
+    </view>
+    <view class="field"><text class="label">事由 *</text>
+      <textarea class="input" value="{{reason}}" bindinput="onR" maxlength="500" auto-height placeholder="忘打卡、外出等，供审批参考" />
+    </view>
+  </view>
+  <button class="btn" bindtap="submit" loading="{{submitting}}">提交补卡</button>
+</view>

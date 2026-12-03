@@ -1,0 +1,18 @@
+<view class="wrap">
+  <view class="card">
+    <view class="field"><text class="label">日期</text>
+      <picker mode="date" value="{{date}}" bindchange="onD"><view class="input">{{date}}</view></picker>
+    </view>
+    <view class="field row gap">
+      <view class="grow"><text class="label">开始</text>
+        <picker mode="time" value="{{start}}" bindchange="onS"><view class="input">{{start}}</view></picker></view>
+      <view class="grow"><text class="label">结束</text>
+        <picker mode="time" value="{{end}}" bindchange="onE"><view class="input">{{end}}</view></picker></view>
+    </view>
+    <view class="field"><text class="label">事由 *</text>
+      <textarea class="input" value="{{reason}}" bindinput="onR" maxlength="500" auto-height placeholder="加班原因，供审批参考" />
+    </view>
+    <view class="muted" style="font-size:24rpx;">说明：公司未开启加班费，默认转调休。</view>
+  </view>
+  <button class="btn" bindtap="submit" loading="{{submitting}}">提交加班</button>
+</view>

@@ -1,0 +1,41 @@
+<wxs module="fmt">
+module.exports.pillClass = function(s){var m={pending:'pill-warn',approved:'pill-warn',paid:'pill-ok',rejected:'pill-bad',canceled:'pill-mut'};return m[s]||'pill-mut';};
+</wxs>
+
+<view wx:if="{{loading}}" class="loading">加载中…</view>
+<view wx:else class="wrap">
+  <view class="card">
+    <view class="row between"><view class="strong" style="font-size:34rpx;">{{claim.title}}</view><text class="pill {{fmt.pillClass(claim.status)}}">{{claim.status_name}}</text></view>
+    <view class="muted" style="margin-top:10rpx;font-size:24rpx;">{{claim.bill_no}} · {{claim.employee_name}} · {{claim.created_at}}</view>
+    <view class="amount" style="margin-top:14rpx;">¥{{claim.total_amount}}</view>
+    <view wx:if="{{claim.reason}}" class="reason" style="margin-top:14rpx;">{{claim.reason}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">明细（{{claim.items.length}}）</view>
+    <view wx:for="{{claim.items}}" wx:key="index" class="list-item">
+      <view class="row between">
+        <view>{{item.category_name}} · {{item.date}}</view>
+        <view class="amount" style="font-size:28rpx;">¥{{item.amount}}</view>
+      </view>
+      <view wx:if="{{item.remark}}" class="muted" style="font-size:24rpx;margin-top:6rpx;">{{item.remark}}</view>
+      <view wx:if="{{item.receipts.length}}" class="muted" style="font-size:22rpx;margin-top:6rpx;">凭证 {{item.receipts.length}} 张</view>
+    </view>
+  </view>
+
+  <view wx:if="{{claim.approve_remark}}" class="card">
+    <view class="card-title">审批意见</view>
+    <view class="muted">{{claim.approve_remark}}</view>
+  </view>
+
+  <view wx:if="{{claim.can_approve}}" class="btn-row">
+    <button class="btn btn-ghost grow" bindtap="reject">驳回</button>
+    <button class="btn grow" bindtap="approve">通过</button>
+  </view>
+  <view wx:elif="{{claim.can_pay}}" class="btn-row">
+    <button class="btn grow" bindtap="pay">标记已付款</button>
+  </view>
+  <view wx:elif="{{claim.can_cancel}}" class="btn-row">
+    <button class="btn btn-danger" bindtap="cancel">撤销申请</button>
+  </view>
+</view>

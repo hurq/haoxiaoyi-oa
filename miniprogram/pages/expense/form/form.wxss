@@ -1,0 +1,8 @@
+.picker-view { color: #1f2329; }
+.sm { font-size: 26rpx; }
+.item-box { padding: 18rpx; background: #f7f8fa; border-radius: 14rpx; margin-bottom: 16rpx; position: relative; }
+.item-box .row { align-items: stretch; }
+.item-box .grow { flex: 1; }
+.item-box .sm { flex: none; width: 200rpx; }
+.del { position: absolute; right: 18rpx; top: 6rpx; color: #cf1322; font-size: 38rpx; width: 44rpx; height: 44rpx; text-align: center; line-height: 44rpx; }
+.link { color: #1677ff; font-size: 26rpx; }

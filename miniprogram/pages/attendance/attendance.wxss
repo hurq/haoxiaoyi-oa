@@ -1,0 +1,4 @@
+.warn { color: #d46b08; }
+.bad { color: #cf1322; }
+.leave { color: #1677ff; }
+.link { color: #1677ff; font-size: 26rpx; }

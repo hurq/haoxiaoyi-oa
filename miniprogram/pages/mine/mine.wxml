@@ -1,0 +1,24 @@
+<view class="wrap">
+  <view class="card profile">
+    <view class="avatar">{{user.name[0]||'蚁'}}</view>
+    <view class="grow" style="margin-left:22rpx;">
+      <view class="strong" style="font-size:34rpx;">{{user.name}}</view>
+      <view class="muted" style="font-size:24rpx;">{{user.phone}} · {{company}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="line" bindtap="go" data-url="/pages/attendance/attendance">我的考勤 <text class="ar">›</text></view>
+    <view class="line" bindtap="go" data-url="/pages/leave/leave">请假记录 <text class="ar">›</text></view>
+    <view class="line" bindtap="go" data-url="/pages/overtime/overtime">加班记录 <text class="ar">›</text></view>
+    <view class="line" bindtap="go" data-url="/pages/patch/patch">补卡记录 <text class="ar">›</text></view>
+    <view class="line" bindtap="go" data-url="/pages/payslip/payslip">我的工资条 <text class="ar">›</text></view>
+  </view>
+
+  <view class="card">
+    <view class="line" bindtap="openUrl">访问官网 oa.fzant.com <text class="ar">›</text></view>
+    <view class="line muted" style="font-size:22rpx;border-bottom:none;">数据来自在线系统，注册/开通请前往网页版</view>
+  </view>
+
+  <button class="btn btn-ghost" style="margin-top:20rpx;" bindtap="logout">退出登录</button>
+</view>

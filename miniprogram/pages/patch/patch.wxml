@@ -1,0 +1,16 @@
+<wxs module="fmt">
+module.exports.pillClass = function(s){var m={pending:'pill-warn',approved:'pill-ok',rejected:'pill-bad'};return m[s]||'pill-mut';};
+</wxs>
+<view class="wrap">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view class="row between">
+      <text class="strong">{{item.date}} {{item.type==='in'?'上班':'下班'}} · {{item.time}}</text>
+      <text class="pill {{fmt.pillClass(item.status)}}">{{item.status==='pending'?'待审批':item.status==='approved'?'已通过':'已驳回'}}</text>
+    </view>
+    <view class="reason" style="margin-top:12rpx;">{{item.reason}}</view>
+    <view wx:if="{{item.remark}}" class="muted" style="font-size:22rpx;margin-top:10rpx;">审批意见：{{item.remark}}</view>
+  </view>
+  <view wx:if="{{!loading && list.length===0}}" class="empty">还没有补卡记录</view>
+</view>
+<view class="fab" bindtap="goForm">申请补卡</view>

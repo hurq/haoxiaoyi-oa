@@ -1,0 +1,48 @@
+<view class="wrap">
+  <view class="seg">
+    <view class="s {{tab==='leave'?'on':''}}" bindtap="setTab" data-t="leave">请假 {{leave.length?'('+leave.length+')':''}}</view>
+    <view class="s {{tab==='patch'?'on':''}}" bindtap="setTab" data-t="patch">补卡 {{patch.length?'('+patch.length+')':''}}</view>
+    <view class="s {{tab==='overtime'?'on':''}}" bindtap="setTab" data-t="overtime">加班 {{overtime.length?'('+overtime.length+')':''}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <block wx:if="{{tab==='leave'}}">
+    <view wx:for="{{leave}}" wx:key="id" class="card">
+      <view class="row between"><text class="strong">{{item.name}}</text><text class="tag">{{item.type||'请假'}}</text></view>
+      <view class="muted" style="margin:10rpx 0;">{{item.start}} 至 {{item.end}} · {{item.days}} 天</view>
+      <view class="reason">事由：{{item.reason || '—'}}</view>
+      <view class="row gap" style="margin-top:18rpx;">
+        <button class="btn btn-danger grow" size="mini" bindtap="act" data-kind="leave" data-id="{{item.id}}" data-op="reject">驳回</button>
+        <button class="btn grow" size="mini" bindtap="act" data-kind="leave" data-id="{{item.id}}" data-op="approve">通过</button>
+      </view>
+    </view>
+    <view wx:if="{{leave.length===0}}" class="empty">没有待审批请假</view>
+  </block>
+
+  <block wx:if="{{tab==='patch'}}">
+    <view wx:for="{{patch}}" wx:key="id" class="card">
+      <view class="row between"><text class="strong">{{item.name}}</text><text class="tag">{{item.type==='in'?'补上班':'补下班'}}</text></view>
+      <view class="muted" style="margin:10rpx 0;">{{item.date}} {{item.time}}</view>
+      <view class="reason">事由：{{item.reason || '—'}}</view>
+      <view class="row gap" style="margin-top:18rpx;">
+        <button class="btn btn-danger grow" size="mini" bindtap="act" data-kind="patch" data-id="{{item.id}}" data-op="reject">驳回</button>
+        <button class="btn grow" size="mini" bindtap="act" data-kind="patch" data-id="{{item.id}}" data-op="approve">通过</button>
+      </view>
+    </view>
+    <view wx:if="{{patch.length===0}}" class="empty">没有待审批补卡</view>
+  </block>
+
+  <block wx:if="{{tab==='overtime'}}">
+    <view wx:for="{{overtime}}" wx:key="id" class="card">
+      <view class="row between"><text class="strong">{{item.name}}</text><text class="tag">{{item.settlement==='pay'?'计加班费':'转调休'}}</text></view>
+      <view class="muted" style="margin:10rpx 0;">{{item.date}} {{item.start}}-{{item.end}} · {{item.hours}} 小时</view>
+      <view class="reason">事由：{{item.reason || '—'}}</view>
+      <view class="row gap" style="margin-top:18rpx;">
+        <button class="btn btn-danger grow" size="mini" bindtap="act" data-kind="overtime" data-id="{{item.id}}" data-op="reject">驳回</button>
+        <button class="btn grow" size="mini" bindtap="act" data-kind="overtime" data-id="{{item.id}}" data-op="approve">通过</button>
+      </view>
+    </view>
+    <view wx:if="{{overtime.length===0}}" class="empty">没有待审批加班</view>
+  </block>
+</view>

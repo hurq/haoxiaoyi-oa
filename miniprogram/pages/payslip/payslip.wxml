@@ -1,0 +1,18 @@
+<view class="wrap">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:for="{{list}}" wx:key="period" class="card slip">
+    <view class="row between"><text class="strong">{{item.period}} 月</text><text class="net">¥{{item.net}}</text></view>
+    <view class="muted" style="font-size:22rpx;margin-top:6rpx;">应发 ¥{{item.gross}} · 到手</view>
+    <view class="kv"><text class="k">基本工资</text><text class="v">{{item.base_wage}}</text></view>
+    <view class="kv"><text class="k">满勤奖</text><text class="v">{{item.attendance_bonus}}</text></view>
+    <view class="kv"><text class="k">岗位补贴</text><text class="v">{{item.post_allowance}}</text></view>
+    <view class="kv"><text class="k">业绩提成</text><text class="v">{{item.commission}}</text></view>
+    <view class="kv"><text class="k">加班费</text><text class="v">{{item.overtime_pay}}</text></view>
+    <view class="kv"><text class="k">缺勤扣款</text><text class="v">-{{item.attendance_deduct}}</text></view>
+    <view class="kv"><text class="k">请假扣款</text><text class="v">-{{item.leave_deduct}}</text></view>
+    <view class="kv"><text class="k">个人社保</text><text class="v">-{{item.social_personal}}</text></view>
+    <view class="kv"><text class="k">个税</text><text class="v">-{{item.tax}}</text></view>
+  </view>
+  <view wx:if="{{!loading && list.length===0}}" class="empty">还没有已发放的工资条</view>
+  <view class="muted" style="font-size:22rpx;text-align:center;padding:20rpx;">仅显示本人工资条，公司缴纳部分已隐藏</view>
+</view>
