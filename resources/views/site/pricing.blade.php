@@ -15,7 +15,7 @@ $description='好小蚁OA系统面向企业免费开通、注册即用、功能�
  <span style="font-size:16px;color:var(--muted)">/ 永久 · 不限人数 · 全功能</span>
  </div>
  <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px 22px;margin:22px 0;font-size:15px">
- @php $inc = ['无限次 GPS 定位打卡','灵活排班 / 多种考勤制度','请假 · 加班 · 补卡在线审批','智能薪资 + 五险 + 个税累计预扣','备用金管理与不足预警','员工全生命周期','电子合同扫描归档','资料库 / 图片库 / 操作日志','自定义角色与权限','企业品牌 / Logo / 备案自定义']; @endphp
+ @php $inc = ['无限次 GPS 定位打卡','多点位打卡 / 分员工绑定','灵活排班 / 多种考勤制度','请假 · 加班 · 补卡在线审批','智能薪资 + 五险 + 个税累计预扣','备用金管理与不足预警','费用报销审批与付款','员工全生命周期','电子合同扫描归档','资料库 / 图片库 / 操作日志','自定义角色与权限','企业品牌 / Logo / 备案自定义']; @endphp
  @foreach($inc as $i)<div style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;color:var(--ink2)"><span style="color:var(--g600);flex:none">{!! oa_icon('check-square',18) !!}</span>{{ $i }}</div>@endforeach
  </div>
  <a class="btn btn-p" style="width:100%;padding:15px;font-size:16px" href="{{ url('/register') }}">立即免费注册 →</a>

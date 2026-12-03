@@ -40,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer(['partials.nav', 'partials.sidebar'], function ($view) {
             $user = Auth::user();
             $view->with('unreadCount', $user ? app(\App\Services\NotificationService::class)->unreadCount($user) : 0);
-            $pend = ['leave' => 0, 'patch' => 0, 'overtime' => 0];
+            $pend = ['leave' => 0, 'patch' => 0, 'overtime' => 0, 'expense' => 0, 'expense_pay' => 0];
             if ($user) {
                 static $pendCache = [];
                 $k = $user->id . ':' . current_company_id();
@@ -53,6 +53,10 @@ class AppServiceProvider extends ServiceProvider
                             ? \App\Models\AttendancePatch::whereIn('employee_id', $ids)->where('status', 'pending')->count() : 0,
                         'overtime' => $user->hasPermission('attendance.manage')
                             ? \App\Models\OvertimeRequest::whereIn('employee_id', $ids)->where('status', 'pending')->count() : 0,
+                        'expense' => $user->hasPermission('expense.approve')
+                            ? \App\Models\ExpenseClaim::whereIn('employee_id', $ids)->where('status', 'pending')->count() : 0,
+                        'expense_pay' => $user->hasPermission('expense.pay')
+                            ? \App\Models\ExpenseClaim::where('status', 'approved')->count() : 0,
                     ];
                 }
                 $pend = $pendCache[$k];

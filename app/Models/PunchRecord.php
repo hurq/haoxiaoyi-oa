@@ -11,7 +11,7 @@ class PunchRecord extends Model
 
     protected $fillable = [
         'company_id', 'employee_id', 'work_date', 'at', 'type',
-        'lat', 'lng', 'distance_m', 'in_range', 'source', 'photo', 'remark',
+        'lat', 'lng', 'distance_m', 'punch_location_id', 'in_range', 'source', 'photo', 'remark',
         'status', 'reject_reason', 'ip',
     ];
 
@@ -27,5 +27,10 @@ class PunchRecord extends Model
     public function employee()
     {
         return $this->belongsTo(Employee::class);
+    }
+
+    public function location()
+    {
+        return $this->belongsTo(PunchLocation::class, 'punch_location_id');
     }
 }

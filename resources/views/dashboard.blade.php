@@ -7,12 +7,14 @@
  if (in_array('leave.apply', $slugs)) $cards[] = ['title'=>'请假','desc'=>'提交请假条','url'=>route('leave.index')];
  if (in_array('overtime.apply', $slugs)) $cards[] = ['title'=>'加班','desc'=>'加班申请','url'=>route('overtime.index')];
  if (in_array('attendance.manage', $slugs) || in_array('leave.approve', $slugs)) $cards[] = ['title'=>'待办审批','desc'=>'补卡/请假/加班审批','url'=>route('patch.pending')];
- if (in_array('reserve.apply', $slugs) || in_array('reserve.view', $slugs)) $cards[] = ['title'=>'备用金','desc'=>'领取与花费台账','url'=>route('reserve.index')];
+    if (in_array('reserve.apply', $slugs) || in_array('reserve.view', $slugs)) $cards[] = ['title'=>'备用金','desc'=>'领取与花费台账','url'=>route('reserve.index')];
+    if (in_array('expense.apply', $slugs) || in_array('expense.approve', $slugs) || in_array('expense.pay', $slugs)) $cards[] = ['title'=>'费用报销','desc'=>'提交 · 审批 · 付款','url'=>route('expense.index')];
  if (in_array('payroll.view.own', $slugs)) $cards[] = ['title'=>'我的工资条','desc'=>'查看实发明细','url'=>route('payroll.mine')];
  if (in_array('payroll.view.company', $slugs)) $cards[] = ['title'=>'薪资核算','desc'=>'生成与发放','url'=>route('payroll.index')];
  if (in_array('employee.view', $slugs)) $cards[] = ['title'=>'员工','desc'=>'入转调离与合同','url'=>route('employees.index')];
  if (in_array('employee.manage', $slugs)) $cards[] = ['title'=>'邀请同事','desc'=>'分享链接与二维码','url'=>route('employees.invite')];
- if (in_array('attendance.view', $slugs)) $cards[] = ['title'=>'考勤查询','desc'=>'我的与团队考勤','url'=>route('attendance.index')];
+  if (in_array('attendance.view', $slugs)) $cards[] = ['title'=>'考勤查询','desc'=>'我的与团队考勤','url'=>route('attendance.index')];
+  if (in_array('attendance.manage', $slugs)) $cards[] = ['title'=>'打卡点位','desc'=>'多地点 · 分员工绑定','url'=>route('punch.index')];
  if (in_array('system.settings', $slugs)) $cards[] = ['title'=>'公司设置','desc'=>'围栏/工时/社保费率','url'=>route('settings.show')];
  if (in_array('system.settings', $slugs)) $cards[] = ['title'=>'权限管理','desc'=>'角色权限勾选','url'=>route('roles.index')];
  if (in_array('system.security', $slugs)) $cards[] = ['title'=>'安全监控','desc'=>'登录与异常','url'=>route('security.index')];

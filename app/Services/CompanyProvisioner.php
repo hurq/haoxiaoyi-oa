@@ -35,6 +35,9 @@ class CompanyProvisioner
         ['payroll.view.company', '查看下属薪资', '薪资'],
         ['payroll.manage', '薪资核算与发放', '薪资'],
         ['reserve.apply', '备用金申请', '备用金'],
+        ['expense.apply', '提交报销', '报销'],
+        ['expense.approve', '报销审批', '报销'],
+        ['expense.pay', '报销付款', '报销'],
         ['reserve.approve', '备用金审批', '备用金'],
         ['reserve.view', '备用金台账', '备用金'],
         ['system.settings', '系统/租户配置', '系统'],
@@ -47,11 +50,11 @@ class CompanyProvisioner
     ];
 
     private const ROLE_DEFS = [
-        ['总管理', 'owner', 'company', ['attendance.punch', 'attendance.view', 'attendance.manage', 'attendance.fix', 'leave.apply', 'leave.approve', 'overtime.apply', 'employee.view', 'employee.manage', 'contract.manage', 'payroll.view.own', 'payroll.view.company', 'payroll.manage', 'reserve.apply', 'reserve.approve', 'reserve.view', 'document.use', 'media.use', 'document.manage', 'system.settings', 'system.security']],
-        ['财务', 'finance', 'company', ['attendance.punch', 'attendance.view', 'leave.apply', 'overtime.apply', 'payroll.view.own', 'payroll.view.company', 'payroll.manage', 'reserve.apply', 'reserve.approve', 'reserve.view', 'media.use', 'document.use']],
-        ['经理', 'manager', 'dept', ['attendance.punch', 'attendance.view', 'attendance.manage', 'leave.apply', 'leave.approve', 'overtime.apply', 'payroll.view.own', 'reserve.apply', 'reserve.view', 'employee.view', 'media.use', 'document.use']],
-        ['HR', 'hr', 'company', ['attendance.punch', 'attendance.view', 'attendance.fix', 'leave.apply', 'overtime.apply', 'payroll.view.own', 'reserve.apply', 'reserve.view', 'employee.view', 'employee.manage', 'contract.manage', 'document.use', 'media.use', 'document.manage']],
-        ['员工', 'employee', 'self', ['attendance.punch', 'leave.apply', 'overtime.apply', 'payroll.view.own', 'reserve.apply', 'reserve.view', 'media.use', 'document.use']],
+        ['总管理', 'owner', 'company', ['attendance.punch', 'attendance.view', 'attendance.manage', 'attendance.fix', 'leave.apply', 'leave.approve', 'overtime.apply', 'employee.view', 'employee.manage', 'contract.manage', 'payroll.view.own', 'payroll.view.company', 'payroll.manage', 'reserve.apply', 'reserve.approve', 'reserve.view', 'expense.apply', 'expense.approve', 'expense.pay', 'document.use', 'media.use', 'document.manage', 'system.settings', 'system.security']],
+        ['财务', 'finance', 'company', ['attendance.punch', 'attendance.view', 'leave.apply', 'overtime.apply', 'payroll.view.own', 'payroll.view.company', 'payroll.manage', 'reserve.apply', 'reserve.approve', 'reserve.view', 'expense.apply', 'expense.pay', 'media.use', 'document.use']],
+        ['经理', 'manager', 'dept', ['attendance.punch', 'attendance.view', 'attendance.manage', 'leave.apply', 'leave.approve', 'overtime.apply', 'payroll.view.own', 'reserve.apply', 'reserve.view', 'expense.apply', 'expense.approve', 'employee.view', 'media.use', 'document.use']],
+        ['HR', 'hr', 'company', ['attendance.punch', 'attendance.view', 'attendance.fix', 'leave.apply', 'overtime.apply', 'payroll.view.own', 'reserve.apply', 'reserve.view', 'expense.apply', 'employee.view', 'employee.manage', 'contract.manage', 'document.use', 'media.use', 'document.manage']],
+        ['员工', 'employee', 'self', ['attendance.punch', 'leave.apply', 'overtime.apply', 'payroll.view.own', 'reserve.apply', 'reserve.view', 'expense.apply', 'media.use', 'document.use']],
     ];
 
     private const LEAVE_DEFS = [
@@ -73,6 +76,21 @@ class CompanyProvisioner
     {
         foreach (self::PERMISSIONS as [$slug, $name, $group]) {
             Permission::withoutGlobalScopes()->firstOrCreate(['slug' => $slug], ['name' => $name, 'group' => $group]);
+        }
+    }
+
+    /** 幂等地把角色默认权限同步到一家公司（用于既有租户补新增权限） */
+    public function syncDefaultRoles(Company $company): void
+    {
+        $this->ensurePermissionCatalog();
+        foreach (self::ROLE_DEFS as [$name, $slug, $scope, $permSlugs]) {
+            $role = Role::withoutGlobalScopes()->firstOrCreate(
+                ['company_id' => $company->id, 'slug' => $slug],
+                ['name' => $name, 'scope' => $scope, 'is_system' => true]
+            );
+            $role->permissions()->syncWithoutDetaching(
+                Permission::withoutGlobalScopes()->whereIn('slug', $permSlugs)->pluck('id')->all()
+            );
         }
     }
 

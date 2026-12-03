@@ -22,7 +22,7 @@ class SiteSetting extends Model
 
     public function version_default(): string
     {
-        return $this->version ?: 'v1.3.0';
+        return $this->version ?: 'v1.3.1';
     }
 
     public function download_url_default(): string

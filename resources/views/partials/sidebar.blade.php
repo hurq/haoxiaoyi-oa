@@ -24,6 +24,10 @@
 @endif
 <a class="item {{ request()->routeIs('attendance.calendar') ? 'on' : '' }}" href="{{ route('attendance.calendar') }}"><span class="ic">{!! oa_icon('calendar') !!}</span><span>考勤日历</span><span></span></a>
 @endcan
+@can('attendance.manage')
+<a class="item {{ request()->routeIs('punch.index') ? 'on' : '' }}" href="{{ route('punch.index') }}"><span class="ic">{!! oa_icon('map-pin') !!}</span><span>打卡点位</span><span></span></a>
+<a class="item {{ request()->routeIs('punch.assign') ? 'on' : '' }}" href="{{ route('punch.assign') }}"><span class="ic">{!! oa_icon('users') !!}</span><span>点位分配</span><span></span></a>
+@endcan
 
 @if($u->hasPermission('leave.apply') || $u->hasPermission('overtime.apply') || $u->hasPermission('attendance.punch'))
 <div class="group">假勤申请</div>
@@ -37,6 +41,14 @@
 @can('attendance.manage')<a class="item {{ request()->routeIs('patch.pending') ? 'on' : '' }}" href="{{ route('patch.pending') }}"><span class="ic">{!! oa_icon('edit') !!}</span><span>补卡审批</span>@if($pc['patch']>0)<span class="badge">{{ $pc['patch'] }}</span>@endif</a>@endcan
 @can('leave.approve')<a class="item {{ request()->routeIs('leave.pending') ? 'on' : '' }}" href="{{ route('leave.pending') }}"><span class="ic">{!! oa_icon('leaf') !!}</span><span>请假审批</span>@if($pc['leave']>0)<span class="badge">{{ $pc['leave'] }}</span>@endif</a>@endcan
 @can('attendance.manage')<a class="item {{ request()->routeIs('overtime.pending') ? 'on' : '' }}" href="{{ route('overtime.pending') }}"><span class="ic">{!! oa_icon('moon') !!}</span><span>加班审批</span>@if($pc['overtime']>0)<span class="badge">{{ $pc['overtime'] }}</span>@endif</a>@endcan
+@endif
+
+@if($u->hasPermission('expense.apply') || $u->hasPermission('expense.approve') || $u->hasPermission('expense.pay'))
+<div class="group">费用报销 @php $ep=$pc['expense']+($pc['expense_pay']??0); @endphp @if($ep>0)<span class="badge">{{ $ep }}</span>@endif</div>
+<a class="item {{ request()->routeIs('expense.index') && !request()->get('tab') ? 'on' : '' }}" href="{{ route('expense.index') }}"><span class="ic">{!! oa_icon('receipt') !!}</span><span>我的报销</span><span></span></a>
+<a class="item {{ request()->routeIs('expense.create') ? 'on' : '' }}" href="{{ route('expense.create') }}"><span class="ic">{!! oa_icon('edit') !!}</span><span>提交报销</span><span></span></a>
+@can('expense.approve')<a class="item {{ request()->get('tab')==='pending' ? 'on' : '' }}" href="{{ route('expense.index',['tab'=>'pending']) }}"><span class="ic">{!! oa_icon('check-square') !!}</span><span>报销待审批</span>@if(($pc['expense']??0)>0)<span class="badge">{{ $pc['expense'] }}</span>@endif</a>@endcan
+@can('expense.pay')<a class="item {{ request()->get('tab')==='payable' ? 'on' : '' }}" href="{{ route('expense.index',['tab'=>'payable']) }}"><span class="ic">{!! oa_icon('dollar') !!}</span><span>报销待付款</span>@if(($pc['expense_pay']??0)>0)<span class="badge">{{ $pc['expense_pay'] }}</span>@endif</a>@endcan
 @endif
 
 @if($u->hasPermission('payroll.view.own') || $u->hasPermission('payroll.view.company'))

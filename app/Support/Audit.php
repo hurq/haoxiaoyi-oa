@@ -51,6 +51,16 @@ class Audit
         'department.delete' => '删除部门',
         'employee.file_upload' => '上传员工档案附件',
         'employee.file_delete' => '删除员工档案附件',
+        'expense.create' => '提交报销申请',
+        'expense.approve' => '报销审批通过',
+        'expense.reject' => '报销审批驳回',
+        'expense.pay' => '报销打款完成',
+        'expense.cancel' => '撤销报销申请',
+        'punch.multi_toggle' => '切换多点位打卡',
+        'punch.location_create' => '新增打卡点位',
+        'punch.location_update' => '修改打卡点位',
+        'punch.location_delete' => '删除打卡点位',
+        'punch.assign_save' => '保存员工点位绑定',
         'reserve.approve' => '备用金审批通过',
     ];
 

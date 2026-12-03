@@ -58,6 +58,12 @@ class Employee extends Model
         return $this->hasMany(EmployeeFile::class)->orderBy('type')->orderBy('id');
     }
 
+    public function punchLocations()
+    {
+        return $this->belongsToMany(PunchLocation::class, 'employee_punch_location', 'employee_id', 'punch_location_id')
+            ->withTimestamps();
+    }
+
     /**
      * 劳动合同法第82条合规校验：用工之日起满1个月仍未签订书面合同的，存在双倍工资风险。
      * 返回：'ok' | 'need_sign'(入职>1个月未签) | 'warn_expiring'(临近到期)。

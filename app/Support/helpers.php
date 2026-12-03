@@ -78,6 +78,7 @@ if (!function_exists('oa_icon')) {
             'zap' => '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
             'code' => '<path d="m16 18 4-6-4-6M8 6l-4 6 4 6"/>',
             'rocket' => '<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2"/><path d="M14 4c3 0 6 3 6 6 0 3-3 6-6 9-1-1-2-2-3-3-3-3-6-6-6-6 3-3 6-6 9-6z"/><circle cx="14.5" cy="9.5" r="1.5"/>',
+            'credit' => '<rect x="2.5" y="5.5" width="19" height="14" rx="2"/><path d="M2.5 10.5h19M6 15h4"/>',
         ];
         $inner = $paths[$name] ?? $paths['layers'];
         $va = round($size * 0.15, 1);

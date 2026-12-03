@@ -95,6 +95,7 @@
  <div class="field" style="max-width:360px;"><label class="label">地图服务 Key（选填，留空即使用系统内置，无需申请）</label><input class="input" name="amap_key" value="{{ $s->amap_key }}" placeholder="留空即可使用内置地图服务"></div>
  <button type="button" class="btn" style="width:auto;padding:8px 18px;" onclick="openGeoPicker(function(a,b){document.getElementById('geo_lat').value=a.toFixed(7);document.getElementById('geo_lng').value=b.toFixed(7);document.getElementById('geo_source').value='wgs84';}, parseFloat(document.getElementById('geo_lat').value), parseFloat(document.getElementById('geo_lng').value))">地图定位（搜索地点 / 点地图，确定后自动回填 GPS 坐标）</button>
  <button type="button" class="btn btn-ghost" style="width:auto;padding:8px 18px;" onclick="if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){document.getElementById('geo_lat').value=p.coords.latitude.toFixed(7);document.getElementById('geo_lng').value=p.coords.longitude.toFixed(7);document.getElementById('geo_source').value='wgs84';},function(e){alert('定位失败:'+e.message+'（请用 https 打开、允许浏览器定位、开启精确位置）')});else alert('不支持')">用我当前位置（站公司前台取，最准）</button>
+ @can('attendance.manage')<div class="muted" style="font-size:13px;margin-top:8px;">公司有多个办公地点、员工在不同点位打卡？<a href="{{ route('punch.index') }}">前往「打卡点位」维护多地点并为员工绑定（各自可设半径）→</a></div>@endcan
 </div>
 
 <div class="card">

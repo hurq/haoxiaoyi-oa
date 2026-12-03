@@ -27,6 +27,25 @@ class AttendanceService
     }
 
     /**
+     * 返回该员工可用于围栏判定的点位列表。
+     * 多点位开关关闭 → 仅公司默认坐标（完全兼容历史行为）。
+     * 开关开启且员工绑定了启用点位 → 这些点位；未绑定 → 仍回落到公司默认坐标。
+     * @return array<int,array{lat:string|float,lng:string|float,radius:int,id:?int}>
+     */
+    public function punchTargets(Employee $emp, ?CompanySetting $s = null): array
+    {
+        $s = $s ?? $this->settings($emp);
+        if (!$s->punch_multi_enabled) {
+            return [['lat' => $s->geo_lat, 'lng' => $s->geo_lng, 'radius' => (int) $s->geo_radius_m, 'id' => null]];
+        }
+        $bound = $emp->punchLocations()->where('enabled', true)->get();
+        if ($bound->isEmpty()) {
+            return [['lat' => $s->geo_lat, 'lng' => $s->geo_lng, 'radius' => (int) $s->geo_radius_m, 'id' => null]];
+        }
+        return $bound->map(fn ($l) => ['lat' => $l->lat, 'lng' => $l->lng, 'radius' => (int) $l->radius_m, 'id' => $l->id])->all();
+    }
+
+    /**
      * 打卡。source: normal(定位打卡,受围栏约束) / outdoor(外勤) / patch(补卡)。
      */
     public function punch(
@@ -42,8 +61,29 @@ class AttendanceService
     ): array {
         $at = $at ?? Carbon::now();
         $s = $this->settings($emp);
-        $distance = $this->geo->distance((float) $s->geo_lat, (float) $s->geo_lng, $lat, $lng);
-        $inRange = $distance !== null && $distance <= (float) $s->geo_radius_m;
+
+        // 解析可用打卡点位：多点位开启且该员工绑定了点位时，按绑定点位判定；否则回落到公司默认坐标
+        $targets = $this->punchTargets($emp, $s);
+        $distance = null;
+        $inRange = false;
+        $matchedId = null;
+        $matchedDist = PHP_INT_MAX;
+        foreach ($targets as $tg) {
+            $d = $this->geo->distance((float) $tg['lat'], (float) $tg['lng'], $lat, $lng);
+            if ($d === null) {
+                continue;
+            }
+            if ($distance === null || $d < $distance) {
+                $distance = $d;
+            }
+            if ($d <= (float) $tg['radius']) {
+                $inRange = true;
+                if ($d < $matchedDist) {
+                    $matchedDist = $d;
+                    $matchedId = $tg['id'];
+                }
+            }
+        }
 
         $status = 'success';
         $reject = null;
@@ -54,7 +94,7 @@ class AttendanceService
                 $reject = '未获取到定位信息';
             } elseif (!$inRange) {
                 $status = 'rejected';
-                $reject = '超出打卡范围(距公司' . $distance . '米)';
+                $reject = '超出打卡范围(最近点位' . $distance . '米)';
             }
         }
 
@@ -67,6 +107,7 @@ class AttendanceService
             'lat' => $lat,
             'lng' => $lng,
             'distance_m' => $distance,
+            'punch_location_id' => $inRange ? $matchedId : null,
             'in_range' => $source === 'normal' ? $inRange : null,
             'source' => $source,
             'photo' => $photo,

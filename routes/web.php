@@ -116,6 +116,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/payroll/item/{item}/pay', [PayrollController::class, 'pay'])->middleware('permission:payroll.manage')->name('payroll.pay');
     Route::get('/payroll/mine', [PayrollController::class, 'mine'])->middleware('permission:payroll.view.own')->name('payroll.mine');
 
+    // —— 费用报销 ——
+    Route::get('/expense', [\App\Http\Controllers\ExpenseController::class, 'index'])->name('expense.index');
+    Route::get('/expense/create', [\App\Http\Controllers\ExpenseController::class, 'create'])->middleware('permission:expense.apply')->name('expense.create');
+    Route::post('/expense', [\App\Http\Controllers\ExpenseController::class, 'store'])->middleware('permission:expense.apply')->name('expense.store');
+    Route::get('/expense/{claim}', [\App\Http\Controllers\ExpenseController::class, 'show'])->name('expense.show');
+    Route::post('/expense/{claim}/approve', [\App\Http\Controllers\ExpenseController::class, 'approve'])->middleware('permission:expense.approve')->name('expense.approve');
+    Route::post('/expense/{claim}/reject', [\App\Http\Controllers\ExpenseController::class, 'reject'])->middleware('permission:expense.approve')->name('expense.reject');
+    Route::post('/expense/{claim}/pay', [\App\Http\Controllers\ExpenseController::class, 'pay'])->middleware('permission:expense.pay')->name('expense.pay');
+    Route::post('/expense/{claim}/cancel', [\App\Http\Controllers\ExpenseController::class, 'cancel'])->middleware('permission:expense.apply')->name('expense.cancel');
+
     // —— 备用金 ——
     Route::get('/reserve', [ReserveController::class, 'index'])->middleware('permission:reserve.view')->name('reserve.index');
     Route::post('/reserve', [ReserveController::class, 'store'])->middleware('permission:reserve.apply')->name('reserve.store');
@@ -170,6 +180,17 @@ Route::middleware('auth')->group(function () {
     // —— 公司设置 / 角色权限（总管理）——
     Route::get('/settings', [SettingsController::class, 'show'])->middleware('permission:system.settings')->name('settings.show');
     Route::post('/settings', [SettingsController::class, 'save'])->middleware('permission:system.settings')->name('settings.save');
+
+    // —— 多点位打卡 ——
+    Route::middleware('permission:attendance.manage')->group(function () {
+        Route::get('/punch-locations', [\App\Http\Controllers\PunchLocationController::class, 'index'])->name('punch.index');
+        Route::post('/punch-locations/toggle', [\App\Http\Controllers\PunchLocationController::class, 'toggle'])->name('punch.toggle');
+        Route::post('/punch-locations', [\App\Http\Controllers\PunchLocationController::class, 'store'])->name('punch.store');
+        Route::put('/punch-locations/{location}', [\App\Http\Controllers\PunchLocationController::class, 'update'])->name('punch.update');
+        Route::delete('/punch-locations/{location}', [\App\Http\Controllers\PunchLocationController::class, 'destroy'])->name('punch.destroy');
+        Route::get('/punch-locations/assign', [\App\Http\Controllers\PunchLocationController::class, 'assign'])->name('punch.assign');
+        Route::post('/punch-locations/assign', [\App\Http\Controllers\PunchLocationController::class, 'saveAssign'])->name('punch.assign.save');
+    });
     Route::get('/roles', [RoleController::class, 'index'])->middleware('permission:system.settings')->name('roles.index');
     Route::post('/roles/update', [RoleController::class, 'update'])->middleware('permission:system.settings')->name('roles.update');
     Route::post('/roles/scope', [RoleController::class, 'scope'])->middleware('permission:system.settings')->name('roles.scope');
