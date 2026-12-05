@@ -1,0 +1,30 @@
+<view class="wrap">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <block wx:elif="{{info}}">
+    <view class="card">
+      <view class="card-title">邀请同事加入「{{info.company}}」</view>
+      <view class="muted" style="font-size:24rpx;">两种方式任选：① 让同事微信扫下方二维码，填资料即可加入；② 点「分享给微信好友」，对方在小程序里直接加入。</view>
+
+      <view class="qrbox">
+        <canvas canvas-id="inviteqr" id="inviteqr" class="qrcanvas"></canvas>
+        <view class="muted" style="font-size:22rpx;margin-top:10rpx;">扫码加入 · 邀请码 {{info.code}}</view>
+      </view>
+
+      <view class="codebox">
+        <text class="code">{{info.url}}</text>
+      </view>
+      <view class="btn-row">
+        <button class="btn btn-plain grow" bindtap="copy">复制链接</button>
+        <button class="btn btn-plain grow" bindtap="saveQr">存二维码</button>
+        <button class="btn grow" open-type="share">分享给好友</button>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">也可以直接录入员工</view>
+      <view class="muted" style="font-size:24rpx;margin-bottom:14rpx;">已在编 {{info.onboarded}} 人 · 代员工建号，初始密码为手机号后6位。</view>
+      <button class="btn btn-plain" bindtap="goAdd">去「员工管理」新增 →</button>
+    </view>
+  </block>
+  <view wx:else class="empty">无权访问或企业不存在</view>
+</view>

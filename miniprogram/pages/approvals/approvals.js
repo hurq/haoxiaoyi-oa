@@ -1,5 +1,7 @@
+const { oaTabMixin } = require('../../components/oa-tabbar/oa-tabbar.js');
 const { api } = require('../../utils/api.js');
 Page({
+  ...oaTabMixin,
   data: { tab: 'leave', loading: true, leave: [], overtime: [], patch: [] },
   onShow() { this.load(); },
   onPullDownRefresh() { this.load().then(() => wx.stopPullDownRefresh()); },

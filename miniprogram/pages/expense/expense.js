@@ -1,6 +1,8 @@
+const { oaTabMixin } = require('../../components/oa-tabbar/oa-tabbar.js');
 const { api } = require('../../utils/api.js');
 const app = getApp();
 Page({
+  ...oaTabMixin,
   data: { tabs: [{k:'mine',v:'我的'}], tab: 'mine', list: [], loading: true, stats: null },
   onShow() {
     const caps = app.globalData.caps || {};

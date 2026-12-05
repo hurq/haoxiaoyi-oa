@@ -1,11 +1,18 @@
 {
   "pages": [
     "pages/login/login",
+    "pages/register/register",
+    "pages/join/join",
     "pages/index/index",
     "pages/approvals/approvals",
     "pages/expense/expense",
     "pages/messages/messages",
     "pages/mine/mine",
+    "pages/invite/invite",
+    "pages/employees/employees",
+    "pages/reserve/reserve",
+    "pages/settings/settings",
+    "pages/locations/locations",
     "pages/attendance/attendance",
     "pages/leave/leave",
     "pages/leave/form/form",
@@ -25,25 +32,12 @@
     "navigationBarTextStyle": "white",
     "backgroundColor": "#f5f7fa"
   },
-  "tabBar": {
-    "color": "#8a94a6",
-    "selectedColor": "#0958d9",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "white",
-    "list": [
-      { "pagePath": "pages/index/index", "text": "工作台" },
-      { "pagePath": "pages/approvals/approvals", "text": "审批" },
-      { "pagePath": "pages/expense/expense", "text": "报销" },
-      { "pagePath": "pages/messages/messages", "text": "消息" },
-      { "pagePath": "pages/mine/mine", "text": "我的" }
-    ]
-  },
   "permission": {
     "scope.userLocation": {
       "desc": "用于考勤定位打卡，判断是否在办公范围内"
     }
   },
-  "requiredPrivateInfos": ["getLocation"],
+  "requiredPrivateInfos": ["getLocation", "chooseLocation"],
   "style": "v2",
   "sitemapLocation": "sitemap.json"
 }

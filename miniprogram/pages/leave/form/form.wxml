@@ -7,7 +7,7 @@
       <picker mode="date" value="{{end}}" bindchange="onEnd"><view class="input">{{end}}</view></picker>
     </view>
     <view class="field"><text class="label">请假事由 *</text>
-      <textarea class="input" value="{{reason}}" bindinput="onReason" maxlength="500" auto-height placeholder="请简要说明请假原因，供审批参考"/>
+      <textarea class="input" value="{{reason}}" bindinput="onReason" maxlength="500" auto-height placeholder="请简要说明请假原因，供审批参考" placeholder-class="ph"/>
     </view>
     <view class="field row between">
       <text class="label" style="margin:0;">半天假（仅限同一天）</text>

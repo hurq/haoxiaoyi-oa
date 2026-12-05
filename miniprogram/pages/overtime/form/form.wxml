@@ -10,7 +10,7 @@
         <picker mode="time" value="{{end}}" bindchange="onE"><view class="input">{{end}}</view></picker></view>
     </view>
     <view class="field"><text class="label">事由 *</text>
-      <textarea class="input" value="{{reason}}" bindinput="onR" maxlength="500" auto-height placeholder="加班原因，供审批参考" />
+      <textarea class="input" value="{{reason}}" bindinput="onR" maxlength="500" auto-height placeholder="加班原因，供审批参考"  placeholder-class="ph"/>
     </view>
     <view class="muted" style="font-size:24rpx;">说明：公司未开启加班费，默认转调休。</view>
   </view>

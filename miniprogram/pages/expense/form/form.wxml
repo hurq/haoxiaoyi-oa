@@ -2,7 +2,7 @@
   <view class="card">
     <view class="field">
       <text class="label">报销事由 *</text>
-      <input class="input" value="{{title}}" bindinput="onTitle" placeholder="例如：上海客户拜访差旅" maxlength="120" />
+      <input class="input" value="{{title}}" bindinput="onTitle" placeholder="例如：上海客户拜访差旅" maxlength="120"  placeholder-class="ph"/>
     </view>
     <view class="field">
       <text class="label">费用类型 *</text>
@@ -31,8 +31,8 @@
         </picker>
         <view class="del" wx:if="{{items.length>1}}" bindtap="delItem" data-idx="{{index}}">×</view>
       </view>
-      <input class="input sm" type="digit" placeholder="金额" value="{{item.amount}}" data-idx="{{index}}" data-key="amount" bindinput="onItemField" style="margin-top:10rpx;"/>
-      <input class="input sm" placeholder="说明（如：高铁票 上海-杭州）" value="{{item.remark}}" data-idx="{{index}}" data-key="remark" bindinput="onItemField" style="margin-top:10rpx;"/>
+      <input class="input sm" type="digit" placeholder="金额" value="{{item.amount}}" data-idx="{{index}}" data-key="amount" bindinput="onItemField" style="margin-top:10rpx;" placeholder-class="ph"/>
+      <input class="input sm" placeholder="说明（如：高铁票 上海-杭州）" value="{{item.remark}}" data-idx="{{index}}" data-key="remark" bindinput="onItemField" style="margin-top:10rpx;" placeholder-class="ph"/>
     </view>
   </view>
 

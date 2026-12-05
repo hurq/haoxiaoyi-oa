@@ -4,6 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\OaApiController;
 use App\Http\Controllers\Api\OaExtApiController;
+use App\Http\Controllers\Api\RegisterApiController;
+use App\Http\Controllers\Api\JoinApiController;
+use App\Http\Controllers\Api\EmployeeApiController;
+use App\Http\Controllers\Api\AdminApiController;
 
 /*
 | 开放 API（小程序 / 公众号 / H5 / App 复用）
@@ -14,6 +18,9 @@ use App\Http\Controllers\Api\OaExtApiController;
 
 Route::prefix('v1')->name('api.')->group(function () {
     Route::post('/login', [AuthApiController::class, 'login'])->middleware('throttle:10,1');
+    Route::post('/register', [RegisterApiController::class, 'register'])->middleware('throttle:8,1');
+    Route::get('/join/{code}', [JoinApiController::class, 'info'])->where('code', '[A-Za-z0-9]+')->middleware('throttle:15,1');
+    Route::post('/join/{code}', [JoinApiController::class, 'join'])->where('code', '[A-Za-z0-9]+')->middleware('throttle:8,1');
 
     Route::middleware(['auth.api', 'throttle:120,1'])->group(function () {
         Route::get('/me', [AuthApiController::class, 'me']);
@@ -31,6 +38,23 @@ Route::prefix('v1')->name('api.')->group(function () {
 
         // —— 扩展（小程序全功能）——
         Route::get('/me/overview', [OaExtApiController::class, 'overview']);
+
+        // 员工 / 邀请
+        Route::get('/invite', [EmployeeApiController::class, 'invite']);
+        Route::get('/employees', [EmployeeApiController::class, 'employees']);
+        Route::post('/employees', [EmployeeApiController::class, 'create']);
+
+        // 管理端：公司设置 / 打卡点位 / 备用金
+        Route::get('/settings', [AdminApiController::class, 'settings']);
+        Route::post('/settings', [AdminApiController::class, 'saveSettings']);
+        Route::get('/punch-locations', [AdminApiController::class, 'locations']);
+        Route::post('/punch-locations', [AdminApiController::class, 'addLocation']);
+        Route::post('/punch-locations/toggle', [AdminApiController::class, 'toggleLocations']);
+        Route::delete('/punch-locations/{location}', [AdminApiController::class, 'delLocation']);
+        Route::get('/reserve', [AdminApiController::class, 'reserve']);
+        Route::post('/reserve', [AdminApiController::class, 'applyReserve']);
+        Route::post('/reserve/{tx}/approve', [AdminApiController::class, 'approveReserve']);
+        Route::post('/reserve/{tx}/reject', [AdminApiController::class, 'rejectReserve']);
         Route::get('/attendance/team', [OaExtApiController::class, 'teamAttendance']);
 
         // 加班（集合路由先于 {id}，避免误绑定）

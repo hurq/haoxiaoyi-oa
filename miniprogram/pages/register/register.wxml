@@ -1,0 +1,34 @@
+<view class="wrap">
+  <view class="hd">
+    <view class="hd-title">注册好小蚁OA</view>
+    <view class="hd-sub">免费开通企业空间 · 注册即用 · 功能全开</view>
+  </view>
+  <view class="card">
+    <view class="field">
+      <text class="label">企业 / 团队名称 *</text>
+      <input class="input" placeholder-class="ph" placeholder="例如：福州某某科技有限公司" value="{{company_name}}" data-k="company_name" bindinput="onInput" maxlength="60" />
+    </view>
+    <view class="field">
+      <text class="label">负责人姓名 *</text>
+      <input class="input" placeholder-class="ph" placeholder="你的姓名" value="{{owner_name}}" data-k="owner_name" bindinput="onInput" maxlength="30" />
+    </view>
+    <view class="field">
+      <text class="label">手机号 *</text>
+      <input class="input" type="number" placeholder-class="ph" placeholder="用于登录的手机号" value="{{phone}}" data-k="phone" bindinput="onInput" maxlength="11" />
+    </view>
+    <view class="field">
+      <text class="label">登录密码 *</text>
+      <input class="input" password placeholder-class="ph" placeholder="至少 6 位" value="{{password}}" data-k="password" bindinput="onInput" maxlength="32" />
+    </view>
+    <view class="field">
+      <text class="label">确认密码 *</text>
+      <input class="input" password placeholder-class="ph" placeholder="再次输入密码" value="{{password2}}" data-k="password2" bindinput="onInput" maxlength="32" />
+    </view>
+    <label class="agree">
+      <checkbox value="1" checked="{{agree}}" bindtap="onAgree" color="#1677ff" />
+      <text>我已阅读并同意 <text class="lnk">《服务条款》《隐私政策》</text></text>
+    </label>
+    <button class="btn" style="margin-top:28rpx;" bindtap="submit" loading="{{submitting}}">免费注册并进入</button>
+    <view class="foot">已有账号？<text class="lnk" bindtap="goLogin">返回登录 →</text></view>
+  </view>
+</view>

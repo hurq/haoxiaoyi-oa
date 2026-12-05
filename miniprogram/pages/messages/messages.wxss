@@ -1,1 +1,2 @@
+@import "../../components/oa-tabbar/oa-tabbar.wxss";
 .dot { width: 16rpx; height: 16rpx; border-radius: 50%; background: #cf1322; }

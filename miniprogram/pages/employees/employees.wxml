@@ -1,0 +1,47 @@
+<wxs module="fmt">
+module.exports.st = function(s){var m={onboarded:'在职',pending:'待入职',resigned:'离职',closed:'已关账'};return m[s]||s;};
+</wxs>
+<view class="wrap">
+  <view class="card row between">
+    <view class="card-title" style="margin:0;">员工列表（{{list.length}}）</view>
+    <button class="btn btn-plain" style="width:auto;padding:8rpx 24rpx;font-size:26rpx;" bindtap="openForm">+ 新增</button>
+  </view>
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:else class="card">
+    <view wx:for="{{list}}" wx:key="id" class="emp-row">
+      <view class="ava">{{item.name[0]||'员'}}</view>
+      <view class="grow" style="margin-left:16rpx;">
+        <view class="strong">{{item.name}} <text class="muted" style="font-size:22rpx;">{{item.employee_no}}</text></view>
+        <view class="muted" style="font-size:22rpx;margin-top:4rpx;">{{item.position||'—'}} · {{item.department||'未分部门'}} · {{item.entry_date}}</view>
+      </view>
+      <text class="pill {{item.status==='onboarded'?'pill-ok':item.status==='pending'?'pill-warn':'pill-mut'}}">{{fmt.st(item.status)}}</text>
+    </view>
+    <view wx:if="{{list.length===0}}" class="empty">还没有员工</view>
+  </view>
+</view>
+
+<view wx:if="{{showForm}}" class="mask" bindtap="closeForm">
+  <view class="picker" catchtap="noop">
+    <view class="card-title">新增员工（入职登记）</view>
+    <view class="field"><text class="label">姓名 *</text><input class="input" placeholder-class="ph" placeholder="员工姓名" data-k="name" value="{{form.name}}" bindinput="onField" /></view>
+    <view class="field"><text class="label">手机号 *</text><input class="input" type="number" maxlength="11" placeholder-class="ph" placeholder="用于登录，初始密码后6位" data-k="phone" value="{{form.phone}}" bindinput="onField" /></view>
+    <view class="field"><text class="label">工号 *</text><input class="input" placeholder-class="ph" placeholder="如 A0002" data-k="employee_no" value="{{form.employee_no}}" bindinput="onField" /></view>
+    <view class="field"><text class="label">入职日期 *</text>
+      <picker mode="date" value="{{form.entry_date}}" bindchange="onDate"><view class="picker-value">{{form.entry_date}}</view></picker>
+    </view>
+    <view class="field"><text class="label">岗位</text><input class="input" placeholder-class="ph" placeholder="选填" data-k="position" value="{{form.position}}" bindinput="onField" /></view>
+    <view class="field row gap">
+      <view class="grow"><text class="label">性别</text>
+        <radio-group bindchange="onGender" class="row gap">
+          <label><radio value="male" checked="{{form.gender==='male'}}" color="#1677ff"/>男</label>
+          <label style="margin-left:24rpx;"><radio value="female" checked="{{form.gender==='female'}}" color="#1677ff"/>女</label>
+        </radio-group>
+      </view>
+    </view>
+    <view class="field"><text class="label">基本工资</text><input class="input" type="digit" placeholder-class="ph" placeholder="选填，默认4400" data-k="base_wage" value="{{form.base_wage}}" bindinput="onField" /></view>
+    <view class="btn-row">
+      <button class="btn btn-ghost grow" bindtap="closeForm">取消</button>
+      <button class="btn grow" bindtap="save" loading="{{saving}}">保存入职</button>
+    </view>
+  </view>
+</view>

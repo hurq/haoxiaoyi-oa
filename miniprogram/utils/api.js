@@ -44,9 +44,25 @@ function request(path, method, data, silent) {
 const api = {
   get: (p, d, s) => request(p, 'GET', d, s),
   post: (p, d, s) => request(p, 'POST', d, s),
-  // 登录
+  // 登录 / 注册
   login: (phone, password) => request('/login', 'POST', { phone, password, client: 'mp' }),
+  register: (d) => request('/register', 'POST', Object.assign({ client: 'mp' }, d)),
   logout: () => request('/logout', 'POST', {}),
+  // 员工 / 邀请
+  invite: () => request('/invite'),
+  employees: () => request('/employees'),
+  addEmployee: (d) => request('/employees', 'POST', d),
+  // 管理端：设置 / 点位 / 备用金
+  settings: () => request('/settings'),
+  saveSettings: (d) => request('/settings', 'POST', d),
+  locations: () => request('/punch-locations'),
+  addLocation: (d) => request('/punch-locations', 'POST', d),
+  delLocation: (id) => request('/punch-locations/' + id, 'DELETE'),
+  toggleLocations: () => request('/punch-locations/toggle', 'POST', {}),
+  reserve: (scope) => request('/reserve', 'GET', scope && scope !== 'mine' ? { scope } : {}),
+  applyReserve: (d) => request('/reserve', 'POST', d),
+  approveReserve: (id, d) => request('/reserve/' + id + '/approve', 'POST', d || {}),
+  rejectReserve: (id, d) => request('/reserve/' + id + '/reject', 'POST', d || {}),
   overview: () => request('/me/overview'),
   today: () => request('/attendance/today'),
   punch: (payload) => request('/attendance/punch', 'POST', payload),

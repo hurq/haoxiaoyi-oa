@@ -46,3 +46,6 @@
     <view wx:if="{{overtime.length===0}}" class="empty">没有待审批加班</view>
   </block>
 </view>
+
+<import src="../../components/oa-tabbar/oa-tabbar.wxml" />
+<template is="oatb" data="{{active:'approvals'}}" />

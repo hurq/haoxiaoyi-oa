@@ -1,5 +1,8 @@
+@import "../../components/oa-tabbar/oa-tabbar.wxss";
 .profile { display: flex; align-items: center; }
 .avatar { width: 90rpx; height: 90rpx; border-radius: 20rpx; background: linear-gradient(135deg,#1677ff,#0958d9); color:#fff; font-size:40rpx; font-weight:800; display:flex; align-items:center; justify-content:center; }
-.line { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 0; border-bottom: 1rpx solid #f0f1f5; font-size: 29rpx; }
-.line:last-child { border-bottom: none; }
+.mrow { display: flex; align-items: center; gap: 18rpx; padding: 22rpx 0; border-bottom: 1rpx solid #f0f1f5; font-size: 29rpx; }
+.mrow:last-child { border-bottom: none; }
+.mrow .grow { flex: 1; }
+.mi { width: 44rpx; height: 44rpx; }
 .ar { color: #b6bcc8; }

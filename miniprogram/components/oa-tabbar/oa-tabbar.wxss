@@ -1,0 +1,13 @@
+.oatb {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 999;
+  display: flex; background: #ffffff; border-top: 1rpx solid #eef0f4;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.oatb-i {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 12rpx 0 8rpx; color: #8a94a6; font-size: 22rpx;
+}
+.oatb-ic { width: 46rpx; height: 46rpx; margin-bottom: 4rpx; }
+.oatb-tx { line-height: 1.2; }
+.oatb-i.on { color: #0958d9; }
+.oatb-holder { height: calc(122rpx + env(safe-area-inset-bottom)); }

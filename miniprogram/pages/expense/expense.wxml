@@ -37,3 +37,6 @@ module.exports.pillClass = function(s){
 </view>
 
 <view class="fab" bindtap="goCreate">新建报销</view>
+
+<import src="../../components/oa-tabbar/oa-tabbar.wxml" />
+<template is="oatb" data="{{active:'expense'}}" />

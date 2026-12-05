@@ -59,14 +59,21 @@ class OaExtApiController extends Controller
             'expense_approve' => $this->can($request, 'expense.approve'),
             'expense_pay' => $this->can($request, 'expense.pay'),
             'team' => $this->can($request, 'attendance.view') && $this->u($request)->dataScope() !== 'self',
+            'employee_view' => $this->can($request, 'employee.view'),
+            'employee_manage' => $this->can($request, 'employee.manage'),
+            'settings' => $this->can($request, 'system.settings'),
+            'locations' => $this->can($request, 'attendance.manage'),
+            'reserve' => $this->can($request, 'reserve.apply'),
+            'reserve_approve' => $this->can($request, 'reserve.approve'),
         ];
         // 待办计数（仅审批者可见）
-        $pend = ['leave' => 0, 'patch' => 0, 'overtime' => 0, 'expense' => 0];
+        $pend = ['leave' => 0, 'patch' => 0, 'overtime' => 0, 'expense' => 0, 'reserve' => 0];
         if ($this->can($request, 'leave.approve') || $this->can($request, 'attendance.manage')) {
             $ids = DataScope::employees($this->u($request))->pluck('id');
             if ($this->can($request, 'leave.approve')) $pend['leave'] = LeaveRequest::whereIn('employee_id', $ids)->where('status', 'pending')->count();
             if ($this->can($request, 'attendance.manage')) $pend['patch'] = AttendancePatch::whereIn('employee_id', $ids)->where('status', 'pending')->count();
             if ($this->can($request, 'attendance.manage')) $pend['overtime'] = OvertimeRequest::whereIn('employee_id', $ids)->where('status', 'pending')->count();
+            if ($this->can($request, 'reserve.approve')) $pend['reserve'] = \App\Models\ReserveTransaction::whereIn('employee_id', $ids)->where('status', 'pending')->count();
         }
         if ($this->can($request, 'expense.approve')) {
             $ids = $ids ?? DataScope::employees($this->u($request))->pluck('id');

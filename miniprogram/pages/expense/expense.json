@@ -1,1 +1,4 @@
-{ "navigationBarTitleText": "费用报销", "enablePullDownRefresh": true }
+{
+  "navigationBarTitleText": "费用报销",
+  "enablePullDownRefresh": true
+}

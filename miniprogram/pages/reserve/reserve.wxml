@@ -1,0 +1,63 @@
+<wxs module="fmt">
+module.exports.pillClass = function(s){var m={pending:'pill-warn',approved:'pill-ok',rejected:'pill-bad'};return m[s]||'pill-mut';};
+module.exports.st = function(s){var m={pending:'待审批',approved:'已通过',rejected:'已驳回'};return m[s]||s;};
+module.exports.tn = function(t){var m={replenish:'补充',spend:'花费',refund:'退回'};return m[t]||t;};
+module.exports.amt = function(t,a){var neg=(t==='spend');return (neg?'-':'+')+a;};
+</wxs>
+<view class="wrap">
+  <view class="card" wx:if="{{accounts.length}}">
+    <view class="card-title">备用金账户</view>
+    <view class="row between" wx:for="{{accounts}}" wx:key="id" style="padding:10rpx 0;">
+      <view class="strong">{{item.name}}</view>
+      <view class="amount">¥{{item.balance}}</view>
+    </view>
+  </view>
+
+  <view class="seg" wx:if="{{caps.reserve_approve}}">
+    <view class="s {{tab==='mine'?'on':''}}" bindtap="setTab" data-k="mine">我的流水</view>
+    <view class="s {{tab==='pending'?'on':''}}" bindtap="setTab" data-k="pending">待审批</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:else class="card">
+    <view wx:for="{{items}}" wx:key="id" class="list-item">
+      <view class="row between">
+        <text class="strong">{{fmt.tn(item.type)}} · {{item.description}}</text>
+        <text class="amount" style="font-size:28rpx;color:{{item.type==='spend'?'#cf1322':'#389e0d'}};">{{fmt.amt(item.type,item.amount)}}</text>
+      </view>
+      <view class="row between" style="margin-top:8rpx;">
+        <view class="muted" style="font-size:23rpx;">{{tab==='pending'?item.employee_name+' · ':''}}{{item.account}} · {{item.occurred_at}}</view>
+        <text class="pill {{fmt.pillClass(item.status)}}">{{fmt.st(item.status)}}</text>
+      </view>
+      <view wx:if="{{tab==='pending'}}" class="btn-row">
+        <button class="btn btn-danger grow" size="mini" bindtap="act" data-id="{{item.id}}" data-op="reject">驳回</button>
+        <button class="btn grow" size="mini" bindtap="act" data-id="{{item.id}}" data-op="approve">通过</button>
+      </view>
+    </view>
+    <view wx:if="{{items.length===0}}" class="empty">暂无流水</view>
+  </view>
+</view>
+
+<view class="fab" bindtap="openForm">记一笔</view>
+
+<view wx:if="{{showForm}}" class="mask" bindtap="closeForm">
+  <view class="picker" catchtap="noop">
+    <view class="card-title">备用金流水</view>
+    <view class="field"><text class="label">账户</text>
+      <picker range="{{accounts}}" range-key="name" value="{{form.accountIdx}}" bindchange="onAcc"><view class="picker-value">{{accounts[form.accountIdx].name}}</view></picker>
+    </view>
+    <view class="field"><text class="label">类型</text>
+      <picker range="{{['花费','补充','退回']}}" value="{{typeIdx}}" bindchange="onType"><view class="picker-value">{{['花费','补充','退回'][typeIdx]}}</view></picker>
+    </view>
+    <view class="field"><text class="label">金额 *</text><input class="input" type="digit" placeholder-class="ph" placeholder="0.00" data-k="amount" value="{{form.amount}}" bindinput="onField" /></view>
+    <view class="field"><text class="label">发生日期</text>
+      <picker mode="date" value="{{form.occurred_at}}" bindchange="onDate"><view class="picker-value">{{form.occurred_at}}</view></picker>
+    </view>
+    <view class="field"><text class="label">类别</text><input class="input" placeholder-class="ph" placeholder="如：办公用品" data-k="category" value="{{form.category}}" bindinput="onField" /></view>
+    <view class="field"><text class="label">用途说明 *</text><textarea class="input" placeholder-class="ph" placeholder="简要说明用途" data-k="description" value="{{form.description}}" bindinput="onField" maxlength="500" auto-height /></view>
+    <view class="btn-row">
+      <button class="btn btn-ghost grow" bindtap="closeForm">取消</button>
+      <button class="btn grow" bindtap="save" loading="{{saving}}">提交</button>
+    </view>
+  </view>
+</view>

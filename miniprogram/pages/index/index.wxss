@@ -1,3 +1,4 @@
+@import "../../components/oa-tabbar/oa-tabbar.wxss";
 .user-card { background: #fff; border-radius: 20rpx; padding: 28rpx; margin-bottom: 24rpx; }
 .uname { font-size: 36rpx; font-weight: 850; }
 .clock { font-size: 40rpx; font-weight: 800; color: #0958d9; }
@@ -5,6 +6,5 @@
 .ct { font-size: 32rpx; font-weight: 800; }
 .big-punch { padding: 32rpx; font-size: 34rpx; letter-spacing: 4rpx; background: linear-gradient(135deg,#1677ff,#0958d9); }
 .status-pill { font-size: 24rpx; }
-.cell { padding: 26rpx 0; }
-.cell .ci { width: 78rpx; height: 78rpx; line-height: 78rpx; border-radius: 20rpx; background: #f0f4ff; color: #0958d9; font-size: 34rpx; font-weight: 800; margin: 0 auto 12rpx; }
-.cell { font-size: 24rpx; color: #4e5969; }
+.cell { padding: 26rpx 0; font-size: 24rpx; color: #4e5969; }
+.cell .gi { width: 64rpx; height: 64rpx; display: block; margin: 0 auto 12rpx; }

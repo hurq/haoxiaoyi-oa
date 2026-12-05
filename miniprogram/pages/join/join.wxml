@@ -1,0 +1,23 @@
+<view class="wrap">
+  <view wx:if="{{loading}}" class="loading">校验邀请码…</view>
+  <view wx:elif="{{invalid}}" class="card">
+    <view class="empty">邀请码无效或企业已停用</view>
+    <button class="btn btn-plain" bindtap="goLogin">去登录 / 注册</button>
+  </view>
+  <block wx:else>
+    <view class="card joinhead">
+      <view class="jlogo">蚁</view>
+      <view class="jtitle">加入「{{company}}」</view>
+      <view class="muted" style="font-size:24rpx;margin-top:8rpx;">填写资料即可成为企业成员，负责人会完善你的部门与薪资</view>
+    </view>
+    <view class="card">
+      <view class="field"><text class="label">姓名 *</text><input class="input" placeholder-class="ph" placeholder="你的真实姓名" value="{{name}}" data-k="name" bindinput="onInput" maxlength="30" /></view>
+      <view class="field"><text class="label">手机号 *</text><input class="input" type="number" maxlength="11" placeholder-class="ph" placeholder="用于登录" value="{{phone}}" data-k="phone" bindinput="onInput" /></view>
+      <view class="field"><text class="label">岗位</text><input class="input" placeholder-class="ph" placeholder="选填，如：销售工程师" value="{{position}}" data-k="position" bindinput="onInput" maxlength="60" /></view>
+      <view class="field"><text class="label">设置密码 *</text><input class="input" password placeholder-class="ph" placeholder="至少 6 位" value="{{password}}" data-k="password" bindinput="onInput" maxlength="32" /></view>
+      <view class="field"><text class="label">确认密码 *</text><input class="input" password placeholder-class="ph" placeholder="再次输入" value="{{password2}}" data-k="password2" bindinput="onInput" maxlength="32" /></view>
+      <label class="agree"><checkbox value="1" checked="{{agree}}" bindtap="onAgree" color="#1677ff"/><text>我已阅读并同意《服务条款》《隐私政策》</text></label>
+      <button class="btn" style="margin-top:28rpx;" bindtap="submit" loading="{{submitting}}">加入并登录</button>
+    </view>
+  </block>
+</view>

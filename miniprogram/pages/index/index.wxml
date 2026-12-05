@@ -19,37 +19,42 @@ module.exports.n = function(v){ return v==null?'':v; };
       </view>
       <view style="text-align:right;">
         <view class="clock">{{now}}</view>
-        <view class="muted" style="font-size:22rpx;">{{today.date || today.work_date || ''}}</view>
+        <view class="muted" style="font-size:22rpx;">{{dateStr}}</view>
       </view>
     </view>
   </view>
 
   <view class="card punch-card">
-    <view class="row between" style="margin-bottom:16rpx;">
-      <view>
-        <view class="ct">今日打卡</view>
-        <view class="muted" style="font-size:24rpx;">下次：<text style="color:#0958d9;">{{today.next_punch==='out'?'下班':'上班'}}</text> · 已打卡 {{(today.punches||[]).length}} 次</view>
-      </view>
-      <view class="status-pill"><text class="pill {{fmt.pillClass(today.status)}}">{{fmt.statusText(today.status)}}</text></view>
+    <view class="row between" style="margin-bottom:6rpx;">
+      <view class="ct">今日打卡</view>
+      <text class="pill {{fmt.pillClass(today.status)}}">{{fmt.statusText(today.status)}}</text>
     </view>
-    <view class="muted" style="font-size:24rpx;margin-bottom:14rpx;">上班 {{n=today.first_in}} 　下班 {{n=today.last_out}}　工时 {{today.work_minutes||0}} 分钟</view>
-    <button class="btn big-punch" bindtap="doPunch" loading="{{punching}}">
-      {{today.next_punch==='out'?'下 班 打 卡':'上 班 打 卡'}}
-    </button>
+    <view class="muted" style="font-size:24rpx;">上班 {{today.first_in||'--'}} 　已工作 {{today.worked||0}} / 需 {{today.required||0}} 分钟{{today.remaining>0?(' · 剩 '+today.remaining+'分钟'):''}}{{today.is_workday?'':' · 今日休息'}}</view>
+    <view class="punchbtn {{today.next_type==='out'?'out':''}} {{punching?'busy':''}}" bindtap="doPunch">
+      <view class="pt">{{today.next_type==='out'?'下班':'上班'}}</view>
+      <view class="pt">打卡</view>
+      <view class="ps">{{punching?'定位中…':now}}</view>
+    </view>
+    <view class="muted center" style="text-align:center;font-size:22rpx;margin-top:6rpx;">请在办公范围内点击打卡</view>
   </view>
 
   <view class="card">
     <view class="card-title">常用功能</view>
     <view class="grid">
-      <view class="cell" bindtap="go" data-url="/pages/attendance/attendance"><view class="ci">勤</view>我的考勤</view>
-      <view class="cell" bindtap="go" data-url="/pages/leave/leave"><view class="ci">假</view>请假</view>
-      <view class="cell" bindtap="go" data-url="/pages/overtime/overtime"><view class="ci">加</view>加班</view>
-      <view class="cell" bindtap="go" data-url="/pages/patch/patch"><view class="ci">补</view>补卡</view>
-      <view class="cell" bindtap="go" data-url="/pages/payslip/payslip"><view class="ci">薪</view>工资条</view>
-      <view class="cell" bindtap="goTab" data-url="/pages/expense/expense"><view class="ci">报</view>报销</view>
-      <view class="cell" wx:if="{{caps.team}}" bindtap="go" data-url="/pages/team/team"><view class="ci">团</view>团队考勤</view>
-      <view class="cell" wx:if="{{caps.approve}}" bindtap="goTab" data-url="/pages/approvals/approvals"><view class="ci">审</view>审批中心</view>
-      <view class="cell" bindtap="goTab" data-url="/pages/messages/messages"><view class="ci">讯</view>消息</view>
+      <view class="cell" bindtap="go" data-url="/pages/attendance/attendance"><image class="gi" src="/images/icons/attendance.png"/><view>我的考勤</view></view>
+      <view class="cell" bindtap="go" data-url="/pages/leave/leave"><image class="gi" src="/images/icons/leave.png"/><view>请假</view></view>
+      <view class="cell" bindtap="go" data-url="/pages/overtime/overtime"><image class="gi" src="/images/icons/overtime.png"/><view>加班</view></view>
+      <view class="cell" bindtap="go" data-url="/pages/patch/patch"><image class="gi" src="/images/icons/patch.png"/><view>补卡</view></view>
+      <view class="cell" bindtap="go" data-url="/pages/payslip/payslip"><image class="gi" src="/images/icons/payslip.png"/><view>工资条</view></view>
+      <view class="cell" bindtap="goTab" data-url="/pages/expense/expense"><image class="gi" src="/images/icons/expense.png"/><view>报销</view></view>
+      <view class="cell" wx:if="{{caps.reserve}}" bindtap="go" data-url="/pages/reserve/reserve"><image class="gi" src="/images/icons/reserve.png"/><view>备用金</view></view>
+      <view class="cell" wx:if="{{caps.team}}" bindtap="go" data-url="/pages/team/team"><image class="gi" src="/images/icons/team.png"/><view>团队考勤</view></view>
+      <view class="cell" wx:if="{{caps.employee_view}}" bindtap="go" data-url="/pages/employees/employees"><image class="gi" src="/images/icons/employees.png"/><view>员工管理</view></view>
+      <view class="cell" wx:if="{{caps.employee_manage}}" bindtap="go" data-url="/pages/invite/invite"><image class="gi" src="/images/icons/invite.png"/><view>邀请同事</view></view>
+      <view class="cell" wx:if="{{caps.approve}}" bindtap="goTab" data-url="/pages/approvals/approvals"><image class="gi" src="/images/icons/approvals.png"/><view>审批中心</view></view>
+      <view class="cell" bindtap="goTab" data-url="/pages/messages/messages"><image class="gi" src="/images/icons/messages.png"/><view>消息</view></view>
+      <view class="cell" wx:if="{{caps.locations}}" bindtap="go" data-url="/pages/locations/locations"><image class="gi" src="/images/icons/locations.png"/><view>打卡点位</view></view>
+      <view class="cell" wx:if="{{caps.settings}}" bindtap="go" data-url="/pages/settings/settings"><image class="gi" src="/images/icons/settings.png"/><view>公司设置</view></view>
     </view>
   </view>
 
@@ -61,3 +66,6 @@ module.exports.n = function(v){ return v==null?'':v; };
     <view class="muted" style="margin-top:12rpx;">请假 {{pending.leave}} · 补卡 {{pending.patch}} · 加班 {{pending.overtime}} · 报销 {{pending.expense}}</view>
   </view>
 </view>
+
+<import src="../../components/oa-tabbar/oa-tabbar.wxml" />
+<template is="oatb" data="{{active:'index'}}" />

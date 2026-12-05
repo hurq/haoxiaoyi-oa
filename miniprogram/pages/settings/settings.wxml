@@ -1,0 +1,39 @@
+<view class="wrap">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <block wx:elif="{{s}}">
+    <view class="card">
+      <view class="card-title">打卡范围（GPS 围栏）</view>
+      <view class="kv"><text class="k">当前坐标</text><text class="v">{{s.geo_lat}}, {{s.geo_lng}}</text></view>
+      <view class="btn-row" style="margin-top:14rpx;">
+        <button class="btn btn-plain grow" bindtap="useMyLocation">用我当前位置</button>
+        <button class="btn btn-plain grow" bindtap="chooseOnMap">地图选点</button>
+      </view>
+      <view class="field" style="margin-top:20rpx;"><text class="label">有效半径</text>
+        <picker range="{{radiusOptions}}" value="{{radiusIdx}}" bindchange="onRadius"><view class="picker-value">{{s.geo_radius_m}} 米</view></picker>
+      </view>
+      <view class="field row between"><text class="label" style="margin:0;">允许范围外补打（外勤）</text><switch checked="{{s.allow_outdoor_punch}}" bindchange="onOutdoor" color="#1677ff"/></view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">工时与弹性</view>
+      <view class="field row gap">
+        <view class="grow"><text class="label">日工时(小时)</text><input class="input" type="digit" data-k="day_work_hours" value="{{s.day_work_hours}}" bindinput="onField"/></view>
+        <view class="grow"><text class="label">午休(分钟)</text><input class="input" type="number" data-k="lunch_break_minutes" value="{{s.lunch_break_minutes}}" bindinput="onField"/></view>
+      </view>
+      <view class="field"><text class="label">周工时(小时)</text><input class="input" type="number" data-k="week_work_hours" value="{{s.week_work_hours}}" bindinput="onField"/></view>
+      <view class="field row gap">
+        <view class="grow"><text class="label">最早到岗</text><picker mode="time" value="{{s.flex_earliest_start}}" data-k="flex_earliest_start" bindchange="onTime"><view class="picker-value">{{s.flex_earliest_start}}</view></picker></view>
+        <view class="grow"><text class="label">最晚到岗</text><picker mode="time" value="{{s.flex_latest_start}}" data-k="flex_latest_start" bindchange="onTime"><view class="picker-value">{{s.flex_latest_start}}</view></picker></view>
+      </view>
+      <view class="field row gap">
+        <view class="grow"><text class="label">最早离岗</text><picker mode="time" value="{{s.flex_earliest_leave}}" data-k="flex_earliest_leave" bindchange="onTime"><view class="picker-value">{{s.flex_earliest_leave}}</view></picker></view>
+        <view class="grow"><text class="label">最晚离岗</text><picker mode="time" value="{{s.flex_latest_leave}}" data-k="flex_latest_leave" bindchange="onTime"><view class="picker-value">{{s.flex_latest_leave}}</view></picker></view>
+      </view>
+      <view class="field"><text class="label">迟到阈值(分钟)</text><input class="input" type="number" data-k="max_late_minutes" value="{{s.max_late_minutes}}" bindinput="onField"/></view>
+    </view>
+
+    <button class="btn" bindtap="save" loading="{{saving}}">保存设置</button>
+    <view class="muted" style="text-align:center;font-size:22rpx;margin-top:16rpx;">提示：地图选点更精准；也可到公司前台用「用我当前位置」取点。</view>
+  </block>
+  <view wx:else class="empty">无权访问公司设置</view>
+</view>

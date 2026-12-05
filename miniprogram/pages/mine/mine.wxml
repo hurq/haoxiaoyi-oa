@@ -3,22 +3,38 @@
     <view class="avatar">{{user.name[0]||'蚁'}}</view>
     <view class="grow" style="margin-left:22rpx;">
       <view class="strong" style="font-size:34rpx;">{{user.name}}</view>
-      <view class="muted" style="font-size:24rpx;">{{user.phone}} · {{company}}</view>
+      <view class="muted" style="font-size:24rpx;">{{user.phone}} · {{role}} · {{company}}</view>
     </view>
   </view>
 
   <view class="card">
-    <view class="line" bindtap="go" data-url="/pages/attendance/attendance">我的考勤 <text class="ar">›</text></view>
-    <view class="line" bindtap="go" data-url="/pages/leave/leave">请假记录 <text class="ar">›</text></view>
-    <view class="line" bindtap="go" data-url="/pages/overtime/overtime">加班记录 <text class="ar">›</text></view>
-    <view class="line" bindtap="go" data-url="/pages/patch/patch">补卡记录 <text class="ar">›</text></view>
-    <view class="line" bindtap="go" data-url="/pages/payslip/payslip">我的工资条 <text class="ar">›</text></view>
+    <view class="card-title">我的</view>
+    <view class="mrow" bindtap="go" data-url="/pages/attendance/attendance"><image class="mi" src="/images/icons/attendance.png"/><view class="grow">我的考勤</view><text class="ar">›</text></view>
+    <view class="mrow" bindtap="go" data-url="/pages/leave/leave"><image class="mi" src="/images/icons/leave.png"/><view class="grow">请假记录</view><text class="ar">›</text></view>
+    <view class="mrow" bindtap="go" data-url="/pages/overtime/overtime"><image class="mi" src="/images/icons/overtime.png"/><view class="grow">加班记录</view><text class="ar">›</text></view>
+    <view class="mrow" bindtap="go" data-url="/pages/patch/patch"><image class="mi" src="/images/icons/patch.png"/><view class="grow">补卡记录</view><text class="ar">›</text></view>
+    <view class="mrow" bindtap="go" data-url="/pages/payslip/payslip"><image class="mi" src="/images/icons/payslip.png"/><view class="grow">我的工资条</view><text class="ar">›</text></view>
+    <view class="mrow" wx:if="{{caps.reserve}}" bindtap="go" data-url="/pages/reserve/reserve"><image class="mi" src="/images/icons/reserve.png"/><view class="grow">备用金</view><text class="ar">›</text></view>
+  </view>
+
+  <view class="card" wx:if="{{caps.approve || caps.employee_view || caps.employee_manage || caps.locations || caps.settings}}">
+    <view class="card-title">管理</view>
+    <view class="mrow" wx:if="{{caps.approve}}" bindtap="goTab" data-url="/pages/approvals/approvals"><image class="mi" src="/images/icons/approvals.png"/><view class="grow">审批中心</view><text class="ar">›</text></view>
+    <view class="mrow" wx:if="{{caps.team}}" bindtap="go" data-url="/pages/team/team"><image class="mi" src="/images/icons/team.png"/><view class="grow">团队考勤</view><text class="ar">›</text></view>
+    <view class="mrow" wx:if="{{caps.employee_view}}" bindtap="go" data-url="/pages/employees/employees"><image class="mi" src="/images/icons/employees.png"/><view class="grow">员工管理</view><text class="ar">›</text></view>
+    <view class="mrow" wx:if="{{caps.employee_manage}}" bindtap="go" data-url="/pages/invite/invite"><image class="mi" src="/images/icons/invite.png"/><view class="grow">邀请同事</view><text class="ar">›</text></view>
+    <view class="mrow" wx:if="{{caps.locations}}" bindtap="go" data-url="/pages/locations/locations"><image class="mi" src="/images/icons/locations.png"/><view class="grow">打卡点位</view><text class="ar">›</text></view>
+    <view class="mrow" wx:if="{{caps.settings}}" bindtap="go" data-url="/pages/settings/settings"><image class="mi" src="/images/icons/settings.png"/><view class="grow">公司设置</view><text class="ar">›</text></view>
   </view>
 
   <view class="card">
-    <view class="line" bindtap="openUrl">访问官网 oa.fzant.com <text class="ar">›</text></view>
-    <view class="line muted" style="font-size:22rpx;border-bottom:none;">数据来自在线系统，注册/开通请前往网页版</view>
+    <view class="mrow" bindtap="goTab" data-url="/pages/messages/messages"><image class="mi" src="/images/icons/messages.png"/><view class="grow">消息通知</view><text class="ar">›</text></view>
+    <view class="mrow" bindtap="openUrl"><image class="mi" src="/images/icons/settings.png"/><view class="grow">访问官网 oa.fzant.com</view><text class="ar">›</text></view>
   </view>
 
   <button class="btn btn-ghost" style="margin-top:20rpx;" bindtap="logout">退出登录</button>
+  <view class="muted" style="text-align:center;font-size:22rpx;padding:20rpx 0 40rpx;">数据来自在线系统 · 注册/开通请前往网页版</view>
 </view>
+
+<import src="../../components/oa-tabbar/oa-tabbar.wxml" />
+<template is="oatb" data="{{active:'mine'}}" />

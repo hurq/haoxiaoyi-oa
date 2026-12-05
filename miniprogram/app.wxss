@@ -21,7 +21,12 @@ page { background: #f5f7fa; color: #1f2329; font-size: 28rpx; font-family: -appl
 .pill-mut { background: #f2f3f5; color: #8a94a6; }
 .field { margin-bottom: 22rpx; }
 .field .label { font-size: 26rpx; color: #4e5969; margin-bottom: 10rpx; display: block; }
-.input { background: #f7f8fa; border: 1rpx solid #eceff5; border-radius: 12rpx; padding: 20rpx; font-size: 30rpx; width: 100%; box-sizing: border-box; }
+.input { box-sizing: border-box; width: 100%; height: 88rpx; line-height: 88rpx; padding: 0 24rpx; background: #f7f8fa; border: 1rpx solid #e6e9f0; border-radius: 12rpx; font-size: 28rpx; color: #1f2329; }
+.input.focus { border-color: #1677ff; background:#fff; }
+textarea.input { height: auto; min-height: 160rpx; line-height: 1.6; padding: 20rpx 24rpx; }
+.ph { color: #9aa3b2; font-size: 28rpx; }
+.picker-value { box-sizing: border-box; width: 100%; height: 88rpx; line-height: 88rpx; padding: 0 24rpx; background: #f7f8fa; border: 1rpx solid #e6e9f0; border-radius: 12rpx; font-size: 28rpx; color: #1f2329; }
+.picker-value .ph { color: #9aa3b2; }
 .list-item { padding: 24rpx 0; border-bottom: 1rpx solid #f0f1f5; }
 .list-item:last-child { border-bottom: none; }
 .empty { text-align: center; color: #a9b098; padding: 80rpx 0; }
@@ -46,4 +51,10 @@ page { background: #f5f7fa; color: #1f2329; font-size: 28rpx; font-family: -appl
 .btn-row { display: flex; gap: 16rpx; margin-top: 22rpx; }
 .amount { color: #cf1322; font-weight: 850; font-size: 34rpx; }
 .tabbar-spacer { height: 20rpx; }
+.punchbtn { box-sizing: border-box; flex: none; width: 400rpx; height: 400rpx; border-radius: 50%; margin: 24rpx auto 8rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; background: radial-gradient(circle at 30% 25%, #4a9af5, #1677ff 55%, #0958d9); box-shadow: 0 16rpx 40rpx rgba(22,119,255,.35); overflow: hidden; }
+.punchbtn.out { background: radial-gradient(circle at 30% 25%, #5b7a9d, #3d6a8f 55%, #2c5474); }
+.punchbtn.busy { opacity: .7; }
+.punchbtn .pt { font-size: 44rpx; font-weight: 850; line-height: 1.25; }
+.punchbtn .ps { font-size: 24rpx; opacity: .92; margin-top: 10rpx; }
+.item-focus { border: 2rpx solid #1677ff !important; background: #f0f7ff; }
 .fab { position: fixed; right: 32rpx; bottom: 44rpx; background: linear-gradient(135deg,#1677ff,#0958d9); color: #fff; border-radius: 999rpx; padding: 22rpx 42rpx; font-weight: 700; font-size: 30rpx; box-shadow: 0 8rpx 24rpx rgba(22,119,255,.32); }

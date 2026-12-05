@@ -7,3 +7,6 @@
   </view>
   <view wx:if="{{!loading && list.length===0}}" class="empty">暂无消息</view>
 </view>
+
+<import src="../../components/oa-tabbar/oa-tabbar.wxml" />
+<template is="oatb" data="{{active:'messages'}}" />

@@ -1,0 +1,25 @@
+<template name="oatb">
+  <view class="oatb">
+    <view class="oatb-i {{active==='index'?'on':''}}" bindtap="oaTab" data-i="0">
+      <image class="oatb-ic" src="{{active==='index' ? '../../images/tabbar/workbench_on.png' : '../../images/tabbar/workbench.png'}}" mode="aspectFit" />
+      <view class="oatb-tx">工作台</view>
+    </view>
+    <view class="oatb-i {{active==='approvals'?'on':''}}" bindtap="oaTab" data-i="1">
+      <image class="oatb-ic" src="{{active==='approvals' ? '../../images/tabbar/approvals_on.png' : '../../images/tabbar/approvals.png'}}" mode="aspectFit" />
+      <view class="oatb-tx">审批</view>
+    </view>
+    <view class="oatb-i {{active==='expense'?'on':''}}" bindtap="oaTab" data-i="2">
+      <image class="oatb-ic" src="{{active==='expense' ? '../../images/tabbar/expense_on.png' : '../../images/tabbar/expense.png'}}" mode="aspectFit" />
+      <view class="oatb-tx">报销</view>
+    </view>
+    <view class="oatb-i {{active==='messages'?'on':''}}" bindtap="oaTab" data-i="3">
+      <image class="oatb-ic" src="{{active==='messages' ? '../../images/tabbar/messages_on.png' : '../../images/tabbar/messages.png'}}" mode="aspectFit" />
+      <view class="oatb-tx">消息</view>
+    </view>
+    <view class="oatb-i {{active==='mine'?'on':''}}" bindtap="oaTab" data-i="4">
+      <image class="oatb-ic" src="{{active==='mine' ? '../../images/tabbar/mine_on.png' : '../../images/tabbar/mine.png'}}" mode="aspectFit" />
+      <view class="oatb-tx">我的</view>
+    </view>
+  </view>
+  <view class="oatb-holder"></view>
+</template>

@@ -1,1 +1,2 @@
+@import "../../components/oa-tabbar/oa-tabbar.wxss";
 .fab { position: fixed; right: 32rpx; bottom: 44rpx; background: linear-gradient(135deg,#1677ff,#0958d9); color: #fff; border-radius: 999rpx; padding: 22rpx 42rpx; font-weight: 700; font-size: 30rpx; box-shadow: 0 8rpx 24rpx rgba(22,119,255,.32); }

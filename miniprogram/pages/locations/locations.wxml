@@ -1,0 +1,47 @@
+<view class="wrap">
+  <view class="card row between">
+    <view class="grow">
+      <view class="card-title" style="margin:0;">多点位打卡</view>
+      <view class="muted" style="font-size:23rpx;margin-top:6rpx;">为不同员工绑定不同打卡地点（网页端可分配）</view>
+    </view>
+    <switch checked="{{multi}}" bindchange="toggle" color="#1677ff"/>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view wx:else class="card">
+    <view class="card-title">打卡地点（{{list.length}}）</view>
+    <view wx:for="{{list}}" wx:key="id" class="loc-row">
+      <view class="grow">
+        <view class="strong">{{item.name}}</view>
+        <view class="muted" style="font-size:22rpx;margin-top:4rpx;">半径 {{item.radius_m}} 米 · 已绑 {{item.bound}} 人 {{item.enabled?'':' · 已停用'}}</view>
+      </view>
+      <text class="del" bindtap="del" data-id="{{item.id}}">删除</text>
+    </view>
+    <view wx:if="{{list.length===0}}" class="empty">还没有打卡地点</view>
+  </view>
+</view>
+
+<view class="fab" bindtap="openForm">新增点位</view>
+
+<view wx:if="{{showForm}}" class="mask" bindtap="closeForm">
+  <view class="picker" catchtap="noop">
+    <view class="card-title">新增打卡地点</view>
+    <view class="field"><text class="label">点位名称 *</text><input class="input" placeholder-class="ph" placeholder="如：软件园办事处" value="{{form.name}}" bindinput="onName" maxlength="60"/></view>
+    <view class="btn-row">
+      <button class="btn btn-plain grow" bindtap="useMyLocation">用我当前位置</button>
+      <button class="btn btn-plain grow" bindtap="chooseOnMap">地图选点</button>
+    </view>
+    <view class="kv" style="margin:16rpx 0;"><text class="k">坐标</text><text class="v" style="font-size:24rpx;">{{form.lat||'未选取'}}, {{form.lng||''}}</text></view>
+    <view class="field row gap">
+      <view class="grow"><text class="label">纬度（可手动填）</text><input class="input" type="digit" placeholder-class="ph" placeholder="26.0932069" data-k="lat" value="{{form.lat}}" bindinput="onCoord"/></view>
+      <view class="grow"><text class="label">经度</text><input class="input" type="digit" placeholder-class="ph" placeholder="119.3375973" data-k="lng" value="{{form.lng}}" bindinput="onCoord"/></view>
+    </view>
+    <view class="field"><text class="label">有效半径</text>
+      <picker range="{{radiusOptions}}" value="{{radiusIdx}}" bindchange="onRadius"><view class="picker-value">{{form.radius_m}} 米</view></picker>
+    </view>
+    <view class="btn-row">
+      <button class="btn btn-ghost grow" bindtap="closeForm">取消</button>
+      <button class="btn grow" bindtap="save" loading="{{saving}}">保存</button>
+    </view>
+  </view>
+</view>

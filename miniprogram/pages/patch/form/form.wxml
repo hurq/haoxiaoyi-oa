@@ -13,7 +13,7 @@
       <picker mode="time" value="{{time}}" bindchange="onTime"><view class="input">{{time}}</view></picker>
     </view>
     <view class="field"><text class="label">事由 *</text>
-      <textarea class="input" value="{{reason}}" bindinput="onR" maxlength="500" auto-height placeholder="忘打卡、外出等，供审批参考" />
+      <textarea class="input" value="{{reason}}" bindinput="onR" maxlength="500" auto-height placeholder="忘打卡、外出等，供审批参考"  placeholder-class="ph"/>
     </view>
   </view>
   <button class="btn" bindtap="submit" loading="{{submitting}}">提交补卡</button>

@@ -6,7 +6,7 @@ Page({
   onLoad() {
     // 已登录直接进工作台
     if (app.globalData.token) {
-      wx.switchTab({ url: '/pages/index/index' });
+      wx.reLaunch({ url: '/pages/index/index' });
     }
   },
   onPhone(e) { this.setData({ phone: e.detail.value }); },
@@ -20,12 +20,10 @@ Page({
     try {
       const d = await api.login(phone, password);
       app.setAuth(d.token, d.user);
-      wx.switchTab({ url: '/pages/index/index' });
+      wx.reLaunch({ url: '/pages/index/index' });
     } catch (e) {
       this.setData({ loading: false });
     }
   },
-  goRegister() {
-    wx.showToast({ title: '请用手机浏览器/电脑访问 oa.fzant.com 注册开户', icon: 'none', duration: 2600 });
-  },
+  goRegister() { wx.navigateTo({ url: '/pages/register/register' }); },
 });
