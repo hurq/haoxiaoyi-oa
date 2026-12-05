@@ -49,6 +49,7 @@ class OaApiController extends Controller
                 'type' => $p->type, 'at' => $p->at->format('H:i:s'), 'source' => $p->source, 'distance_m' => $p->distance_m,
             ]),
             'status' => $daily->status ?? null,
+            'mood' => $daily->mood ?? null,
             'work_minutes' => $daily->work_minutes ?? 0,
             'late_minutes' => $daily->late_minutes ?? 0,
         ]);
@@ -65,10 +66,16 @@ class OaApiController extends Controller
             'lng' => ['required', 'numeric', 'between:-180,180'],
             'source' => ['nullable', 'in:normal,outdoor'],
             'photo' => ['nullable', 'string'],
+            'mood' => ['nullable', 'integer', 'between:0,6'],
         ]);
         $r = $this->attendance->punch($emp, $data['type'], (float)$data['lat'], (float)$data['lng'], $data['source'] ?? 'normal', $data['photo'] ?? null);
         if (!$r['ok']) {
             return $this->fail($r['message'], 4004);
+        }
+        if (isset($data['mood'])) {
+            \App\Models\AttendanceDaily::where('employee_id', $emp->id)
+                ->where('work_date', $r['record']->work_date)
+                ->update(['mood' => (int) $data['mood']]);
         }
         return $this->ok(['distance_m' => $r['distance'], 'at' => $r['record']->at->toIso8601String()], '打卡成功');
     }
@@ -85,6 +92,7 @@ class OaApiController extends Controller
             'month' => $month,
             'items' => $rows->map(fn ($d) => [
                 'date' => $d->work_date->format('Y-m-d'), 'status' => $d->status,
+                'mood' => $d->mood, 'mood_color' => ($d->mood !== null && isset(AttendanceService::MOODS[$d->mood])) ? AttendanceService::MOODS[$d->mood]['color'] : null,
                 'first_in' => $d->first_in, 'last_out' => $d->last_out,
                 'work_minutes' => $d->work_minutes, 'late_minutes' => $d->late_minutes, 'early_minutes' => $d->early_minutes,
             ]),
@@ -158,5 +166,18 @@ class OaApiController extends Controller
             'id' => $n->id, 'type' => $n->type, 'title' => $n->title, 'body' => $n->body,
             'link' => $n->link, 'is_read' => $n->is_read, 'created_at' => $n->created_at->toIso8601String(),
         ]));
+    }
+
+    /** GET /api/v1/messages/{id}  消息详情（打开即已读） */
+    public function messageDetail(Request $request, int $id)
+    {
+        $svc = app(\App\Services\NotificationService::class);
+        $n = $svc->queryFor($request->user())->where('id', $id)->first();
+        if (!$n) return $this->fail('消息不存在', 4004);
+        if (!$n->is_read) $n->update(['is_read' => 1]);
+        return $this->ok([
+            'id' => $n->id, 'type' => $n->type, 'title' => $n->title, 'body' => $n->body,
+            'link' => $n->link, 'created_at' => $n->created_at->format('Y-m-d H:i'),
+        ]);
     }
 }

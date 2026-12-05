@@ -2,11 +2,22 @@ const { oaTabMixin } = require('../../components/oa-tabbar/oa-tabbar.js');
 const { api, getLocation } = require('../../utils/api.js');
 const app = getApp();
 
+const DEFAULT_MOODS = [
+  { label: '元气满满', color: '#F5B301' },
+  { label: '开心', color: '#5fbf7a' },
+  { label: '平静', color: '#4f9bd6' },
+  { label: '一般', color: '#9aa28f' },
+  { label: '有点累', color: '#a884d6' },
+  { label: '需要专注', color: '#e8834f' },
+  { label: '有点低落', color: '#e06c6c' },
+];
+
 Page({
   ...oaTabMixin,
   data: {
     user: null, loading: true, today: null, caps: {}, pending: {},
     punching: false, now: '',
+    moods: DEFAULT_MOODS, moodSel: null, week: [],
   },
   onShow() {
     if (!app.globalData.token) { wx.reLaunch({ url: '/pages/login/login' }); return; }
@@ -33,6 +44,9 @@ Page({
       this.setData({
         user: ov.employee ? { name: ov.name, no: ov.employee.no, position: ov.employee.position } : { name: ov.name },
         today: ov.today, caps: ov.caps || {}, pending: ov.pending || {}, dateStr,
+        moods: (ov.moods && ov.moods.length) ? ov.moods : DEFAULT_MOODS,
+        week: ov.week || [],
+        moodSel: (ov.today && ov.today.mood != null) ? ov.today.mood : this.data.moodSel,
         loading: false,
       });
     } catch (e) { this.setData({ loading: false }); }
@@ -40,6 +54,13 @@ Page({
   nextType() {
     const t = this.data.today || {};
     return t.next_type === 'out' ? 'out' : 'in';
+  },
+  pickMood(e) {
+    const i = +e.currentTarget.dataset.i;
+    const cur = this.data.moodSel === i ? null : i;
+    this.setData({ moodSel: cur });
+    const t = this.data.today ? Object.assign({}, this.data.today, { mood: cur }) : null;
+    this.setData({ today: t });
   },
   async doPunch() {
     if (this.data.punching) return;
@@ -51,7 +72,9 @@ Page({
       return wx.showModal({ title: '需要定位权限', content: '请在设置中允许获取位置以完成打卡', showCancel: false });
     }
     try {
-      const r = await api.punch({ type: this.nextType(), lat: loc.lat, lng: loc.lng, source: 'normal' });
+      const payload = { type: this.nextType(), lat: loc.lat, lng: loc.lng, source: 'normal' };
+      if (this.data.moodSel != null) payload.mood = this.data.moodSel;
+      const r = await api.punch(payload);
       wx.showToast({ title: '打卡成功', icon: 'success' });
       this.load();
     } catch (e) { this.setData({ punching: false }); }

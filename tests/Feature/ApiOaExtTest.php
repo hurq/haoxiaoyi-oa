@@ -175,4 +175,37 @@ class ApiOaExtTest extends TestCase
         $this->withToken($etok)->getJson('/api/v1/approvals/pending')->assertJsonPath('code', 4031);
         $this->withToken($etok)->getJson('/api/v1/expense?scope=payable')->assertJsonPath('code', 4031);
     }
+
+    public function test_punch_accepts_mood_and_overview_week(): void
+    {
+        $b = $this->bossToken();
+        $r = $this->withToken($b)->postJson('/api/v1/attendance/punch', [
+            'type' => 'in', 'lat' => 26.0932069, 'lng' => 119.3375973, 'source' => 'normal', 'mood' => 1,
+        ]);
+        $r->assertOk()->assertJsonPath('code', 0);
+        $ov = $this->withToken($b)->getJson('/api/v1/me/overview')->assertOk()->json('data');
+        $this->assertSame(1, $ov['today']['mood']);
+        $this->assertCount(7, $ov['week']);
+        $this->assertCount(7, $ov['moods']);
+        $month = $this->withToken($b)->getJson('/api/v1/attendance/month?month=' . date('Y-m'))->assertOk()->json('data');
+        $today = collect($month['items'])->firstWhere('date', date('Y-m-d'));
+        $this->assertSame(1, $today['mood'] ?? null);
+    }
+
+    public function test_message_detail_marks_read(): void
+    {
+        $b = $this->bossToken();
+        \App\Models\Notification::create([
+            'company_id' => Company::first()->id, 'user_id' => \App\Models\User::where('phone', '13107632710')->value('id'),
+            'type' => 'test', 'title' => '测试标题', 'body' => '测试内容一二三', 'link' => '/leave', 'is_read' => 0,
+        ]);
+        $list = $this->withToken($b)->getJson('/api/v1/messages')->assertOk()->json('data');
+        $this->assertNotEmpty($list);
+        $id = collect($list)->firstWhere('title', '测试标题')['id'];
+        $d = $this->withToken($b)->getJson('/api/v1/messages/' . $id)->assertOk()->assertJsonPath('code', 0)->json('data');
+        $this->assertSame('测试标题', $d['title']);
+        $again = $this->withToken($b)->getJson('/api/v1/messages')->assertOk()->json('data');
+        $this->assertEquals(1, collect($again)->firstWhere('id', $id)['is_read']);
+        $this->withToken($b)->getJson('/api/v1/messages/987654')->assertOk()->assertJsonPath('code', 4004);
+    }
 }

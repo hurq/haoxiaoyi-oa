@@ -174,6 +174,7 @@ class AttendanceService
             'expected_out' => $expectedOut,
             'next_type' => $nextType,
             'status' => $daily->status ?? null,
+            'mood' => $daily->mood ?? null,
             'first_in' => $firstIn?->at ? Carbon::parse($firstIn->at)->format('H:i') : null,
         ];
     }

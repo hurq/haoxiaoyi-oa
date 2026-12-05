@@ -19,6 +19,4 @@
       <text>还没有账号？</text><text class="lnk" bindtap="goRegister">免费注册</text>
     </view>
   </view>
-
-  <view class="foot muted">在线即用 · 数据实时同步 · 仿钉钉体验</view>
 </view>

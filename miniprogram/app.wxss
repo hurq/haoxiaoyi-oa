@@ -1,4 +1,4 @@
-/* 全局样式 —— 仿钉钉蓝、克制留白 */
+/* 全局样式 —— 商务蓝、克制留白 */
 page { background: #f5f7fa; color: #1f2329; font-size: 28rpx; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
 .wrap { padding: 24rpx; }
 .card { background: #fff; border-radius: 20rpx; padding: 28rpx; margin-bottom: 24rpx; box-shadow: 0 4rpx 18rpx rgba(22,119,255,.05); }

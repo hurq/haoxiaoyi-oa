@@ -1,6 +1,6 @@
 <wxs module="fmt">
-module.exports.statusText = function(s){var m={normal:'正常',late:'迟到',early:'早退',absent:'缺勤',rest:'休息',leave:'请假',holiday:'休息'};return m[s]||s||'';};
-module.exports.pillClass = function(s){var m={normal:'pill-ok',late:'pill-warn',early:'pill-warn',absent:'pill-bad',rest:'pill-mut',leave:'pill-warn',holiday:'pill-mut'};return m[s]||'pill-mut';};
+module.exports.statusText = function(s){var m={normal:'正常',late:'迟到',early:'早退',late_early:'迟到+早退',missing_in:'缺上班卡',missing_out:'缺下班卡',absent:'缺勤',rest:'休息',leave:'请假',outing:'外勤',holiday:'休息'};return m[s]||s||'';};
+module.exports.pillClass = function(s){var m={normal:'pill-ok',late:'pill-warn',early:'pill-warn',late_early:'pill-warn',missing_in:'pill-warn',missing_out:'pill-warn',absent:'pill-bad',rest:'pill-mut',leave:'pill-warn',outing:'pill-warn',holiday:'pill-mut'};return m[s]||'pill-mut';};
 module.exports.md = function(d){return d?d.substring(5):'';};
 </wxs>
 

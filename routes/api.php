@@ -35,6 +35,7 @@ Route::prefix('v1')->name('api.')->group(function () {
 
         Route::get('/payslips', [OaApiController::class, 'payslips']);
         Route::get('/messages', [OaApiController::class, 'messages']);
+        Route::get('/messages/{id}', [OaApiController::class, 'messageDetail'])->whereNumber('id');
 
         // —— 扩展（小程序全功能）——
         Route::get('/me/overview', [OaExtApiController::class, 'overview']);

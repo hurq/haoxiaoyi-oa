@@ -77,7 +77,7 @@ document.querySelectorAll('.cell').forEach(c => c.addEventListener('click', asyn
  html += '</tr>';
  });
  html += '</table>';
- if (j.daily) html += `<div class="muted" style="font-size:13px;margin-top:8px;">当日状态：${j.daily.status} · 工时 ${j.daily.work_minutes} 分 · 迟到 ${j.daily.late_minutes} · 早退 ${j.daily.early_minutes}</div>`;
+  if (j.daily) { const SCN={normal:'正常',late:'迟到',early:'早退',late_early:'迟到+早退',missing_in:'缺上班卡',missing_out:'缺下班卡',absent:'旷工',rest:'休息',leave:'请假',outing:'外勤'}; html += `<div class="muted" style="font-size:13px;margin-top:8px;">当日状态：${SCN[j.daily.status]||j.daily.status} · 工时 ${j.daily.work_minutes} 分 · 迟到 ${j.daily.late_minutes} · 早退 ${j.daily.early_minutes}</div>`; }
  if (CAN_FIX) {
  html += `<div class="card" style="margin-top:12px;background:var(--green-50);">
  <div class="label">管理员补录打卡</div>

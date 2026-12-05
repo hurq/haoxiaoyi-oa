@@ -1,0 +1,12 @@
+<view class="wrap">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <block wx:elif="{{msg}}">
+    <view class="card">
+      <view class="mtitle">{{msg.title}}</view>
+      <view class="mtime">{{msg.created_at}}</view>
+      <view class="mbody">{{msg.body}}</view>
+      <button wx:if="{{msg.link}}" class="btn" style="margin-top:32rpx;" bindtap="gotoRel">查看相关内容</button>
+    </view>
+  </block>
+  <view wx:else class="empty">消息不存在或已删除</view>
+</view>

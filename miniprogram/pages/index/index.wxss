@@ -8,3 +8,22 @@
 .status-pill { font-size: 24rpx; }
 .cell { padding: 26rpx 0; font-size: 24rpx; color: #4e5969; }
 .cell .gi { width: 64rpx; height: 64rpx; display: block; margin: 0 auto 12rpx; }
+
+/* 心情与周历条 */
+.mood-row { display: flex; align-items: center; margin-top: 26rpx; flex-wrap: wrap; }
+.mood-tip { font-size: 24rpx; color: #4e5969; margin-right: 16rpx; }
+.moods { display: flex; gap: 16rpx; flex-wrap: wrap; }
+.mood-dot { width: 44rpx; height: 44rpx; border-radius: 50%; opacity: .55; border: 4rpx solid transparent; box-sizing: border-box; }
+.mood-dot.sel { opacity: 1; border-color: #fff; box-shadow: 0 0 0 4rpx #1677ff; transform: scale(1.12); }
+.mood-name { font-size: 22rpx; margin-left: 16rpx; }
+.weekstrip { display: flex; justify-content: space-between; margin-top: 26rpx; padding: 8rpx 4rpx 2rpx; }
+.wcell { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.wwd { font-size: 20rpx; color: #8a94a6; }
+.wbox { width: 52rpx; height: 52rpx; border-radius: 14rpx; background: #f2f4f8; margin: 8rpx 0 6rpx; display: flex; align-items: center; justify-content: center; }
+.wbox.hit { background: #e8f1ff; }
+.wbox.off { opacity: .5; }
+.wbox.fut { border: 2rpx dashed #d4dae3; background: transparent; }
+.wbox.today { box-shadow: 0 0 0 4rpx #1677ff; }
+.wmark { color: #1677ff; font-size: 26rpx; font-weight: 700; }
+.wdot { color: #c2c8d0; font-size: 30rpx; }
+.wday { font-size: 20rpx; color: #4e5969; }

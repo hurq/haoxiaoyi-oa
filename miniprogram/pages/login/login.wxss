@@ -20,7 +20,8 @@ page { height: 100%; }
 .title { font-size: 48rpx; font-weight: 850; color: #0a2540; letter-spacing: 1rpx; }
 .slogan { margin-top: 14rpx; font-size: 26rpx; color: #5a6b85; }
 .card { width: 100%; margin-top: 0; padding: 40rpx 32rpx 32rpx; border-radius: 24rpx; }
-.loginbtn { margin-top: 12rpx; height: 92rpx; line-height: 92rpx; font-size: 32rpx; letter-spacing: 6rpx; background: linear-gradient(135deg, #1677ff, #0958d9); }
+.loginbtn { margin: 12rpx 0 0; height: 92rpx; line-height: 92rpx; font-size: 32rpx; letter-spacing: 6rpx; background: linear-gradient(135deg, #1677ff, #0958d9); box-sizing: border-box; width: 100%; padding: 0; display: block; border-radius: 16rpx; }
+.loginbtn::after { border: none; }
 .tips { text-align: center; margin-top: 28rpx; font-size: 26rpx; color: #8a94a6; }
 .lnk { color: #1677ff; margin-left: 8rpx; }
 .foot { margin: auto auto 48rpx; font-size: 22rpx; }

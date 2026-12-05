@@ -1,10 +1,10 @@
 <wxs module="fmt">
 module.exports.statusText = function(s){
-  var m = {normal:'正常',late:'迟到',early:'早退',absent:'缺勤',rest:'休息',leave:'请假',holiday:'休息'};
+  var m = {normal:'正常',late:'迟到',early:'早退',late_early:'迟到+早退',missing_in:'缺上班卡',missing_out:'缺下班卡',absent:'缺勤',rest:'休息',leave:'请假',outing:'外勤',holiday:'休息'};
   return m[s] || s || '';
 };
 module.exports.pillClass = function(s){
-  var m = {normal:'pill-ok',late:'pill-warn',early:'pill-warn',absent:'pill-bad',rest:'pill-mut',leave:'pill-warn',holiday:'pill-mut'};
+  var m = {normal:'pill-ok',late:'pill-warn',early:'pill-warn',late_early:'pill-warn',missing_in:'pill-warn',missing_out:'pill-warn',absent:'pill-bad',rest:'pill-mut',leave:'pill-warn',outing:'pill-warn',holiday:'pill-mut'};
   return m[s] || 'pill-mut';
 };
 module.exports.n = function(v){ return v==null?'':v; };
@@ -36,6 +36,25 @@ module.exports.n = function(v){ return v==null?'':v; };
       <view class="ps">{{punching?'定位中…':now}}</view>
     </view>
     <view class="muted center" style="text-align:center;font-size:22rpx;margin-top:6rpx;">请在办公范围内点击打卡</view>
+
+    <view class="mood-row">
+      <text class="mood-tip">今天心情</text>
+      <view class="moods">
+        <view wx:for="{{moods}}" wx:key="index" class="mood-dot {{moodSel===index?'sel':''}}" style="background:{{item.color}}" bindtap="pickMood" data-i="{{index}}"></view>
+      </view>
+      <text wx:if="{{moodSel!=null}}" class="mood-name" style="color:{{moods[moodSel].color}}">{{moods[moodSel].label}}</text>
+    </view>
+
+    <view class="weekstrip">
+      <view wx:for="{{week}}" wx:key="day" class="wcell {{item.is_today?'today':''}}">
+        <text class="wwd">{{item.wd}}</text>
+        <view class="wbox {{item.punched?'hit':''}} {{item.future?'fut':''}} {{item.workday?'':'off'}}" style="{{item.mood_color?('background:'+item.mood_color):''}}">
+          <text wx:if="{{item.punched && !item.mood_color}}" class="wmark">✓</text>
+          <text wx:elif="{{!item.punched && !item.future}}" class="wdot">·</text>
+        </view>
+        <text class="wday">{{item.day}}</text>
+      </view>
+    </view>
   </view>
 
   <view class="card">

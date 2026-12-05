@@ -48,6 +48,8 @@ class OaExtApiController extends Controller
         $out = ['logged' => true, 'name' => $this->u($request)->name];
         if ($emp) {
             $out['today'] = $this->attendance->todaySummary($emp);
+            $out['week'] = $this->attendance->week($emp);
+            $out['moods'] = AttendanceService::MOODS;
             $out['employee'] = ['id' => $emp->id, 'no' => $emp->employee_no, 'position' => $emp->position];
         }
         $out['caps'] = [

@@ -83,6 +83,7 @@ const api = {
   approvals: () => request('/approvals/pending'),
   payslips: () => request('/payslips'),
   messages: () => request('/messages'),
+  messageDetail: (id) => request('/messages/' + id),
   expenseCats: () => request('/expense/categories'),
   expenseList: (scope) => request('/expense', 'GET', scope && scope !== 'mine' ? { scope } : {}),
   expenseCreate: (d) => request('/expense', 'POST', d),

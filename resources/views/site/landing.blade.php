@@ -232,7 +232,7 @@
  <b>符合劳动法</b>
  <b>数据多租户隔离</b>
  <b>手机电脑自适应 H5</b>
- <b>未来接入钉钉 / 小程序</b>
+  <b>持续扩展移动端</b>
  <b>注册即用，零部署</b>
  </div>
 </div>
@@ -368,7 +368,7 @@
  <li><span class="tick"></span>自动算薪资/五险/个税累计预扣，合规省心</li>
  <li><span class="tick"></span>离职即关账、权限分级、操作留痕</li>
  <li><span class="tick"></span>手机电脑自适应，随时随地审批查薪</li>
- <li><span class="tick"></span> <b>免费开放</b>，注册即用，未来可接钉钉/小程序</li>
+ <li><span class="tick"></span> <b>免费开放</b>，注册即用，移动端持续扩展</li>
  </ul>
  </div>
  </div>

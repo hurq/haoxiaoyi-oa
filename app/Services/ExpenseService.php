@@ -9,7 +9,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
- * 费用报销：提交 → 主管审批 → 财务付款（对齐钉钉报销流程）。
+ * 费用报销：提交 → 主管审批 → 财务付款（一体化报销流程）。
  */
 class ExpenseService
 {
