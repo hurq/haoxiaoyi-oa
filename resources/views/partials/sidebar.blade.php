@@ -23,6 +23,7 @@
 <a class="item {{ request()->routeIs('attendance.team') ? 'on' : '' }}" href="{{ route('attendance.team') }}"><span class="ic">{!! oa_icon('users') !!}</span><span>团队考勤</span><span></span></a>
 @endif
 <a class="item {{ request()->routeIs('attendance.calendar') ? 'on' : '' }}" href="{{ route('attendance.calendar') }}"><span class="ic">{!! oa_icon('calendar') !!}</span><span>考勤日历</span><span></span></a>
+<a class="item {{ request()->routeIs('attendance.outdoor') ? 'on' : '' }}" href="{{ route('attendance.outdoor') }}"><span class="ic">{!! oa_icon('map-pin') !!}</span><span>外勤记录</span><span></span></a>
 @endcan
 @can('attendance.manage')
 <a class="item {{ request()->routeIs('punch.index') ? 'on' : '' }}" href="{{ route('punch.index') }}"><span class="ic">{!! oa_icon('map-pin') !!}</span><span>打卡点位</span><span></span></a>

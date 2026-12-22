@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\RegisterApiController;
 use App\Http\Controllers\Api\JoinApiController;
 use App\Http\Controllers\Api\EmployeeApiController;
 use App\Http\Controllers\Api\AdminApiController;
+use App\Http\Controllers\Api\PayrollApiController;
 
 /*
 | 开放 API（小程序 / 公众号 / H5 / App 复用）
@@ -42,8 +43,25 @@ Route::prefix('v1')->name('api.')->group(function () {
 
         // 员工 / 邀请
         Route::get('/invite', [EmployeeApiController::class, 'invite']);
+        Route::get('/invite/minicode', [EmployeeApiController::class, 'minicode']);
         Route::get('/employees', [EmployeeApiController::class, 'employees']);
         Route::post('/employees', [EmployeeApiController::class, 'create']);
+        Route::get('/employees/{employee}', [EmployeeApiController::class, 'show'])->whereNumber('employee');
+        Route::post('/employees/{employee}/regularize', [EmployeeApiController::class, 'regularize'])->whereNumber('employee');
+        Route::post('/employees/{employee}/transfer', [EmployeeApiController::class, 'transfer'])->whereNumber('employee');
+        Route::post('/employees/{employee}/resign', [EmployeeApiController::class, 'resign'])->whereNumber('employee');
+        Route::post('/employees/{employee}/reset-password', [EmployeeApiController::class, 'resetPassword'])->whereNumber('employee');
+        Route::post('/employees/{employee}/outdoor', [EmployeeApiController::class, 'setOutdoor'])->whereNumber('employee');
+
+        // 某成员具体考勤（团队下钻）
+        Route::get('/attendance/member', [OaExtApiController::class, 'memberAttendance']);
+
+        // 工资条 / 工资审批
+        Route::get('/payroll', [PayrollApiController::class, 'index']);
+        Route::post('/payroll/generate', [PayrollApiController::class, 'generate']);
+        Route::get('/payroll/run/{run}', [PayrollApiController::class, 'show'])->whereNumber('run');
+        Route::post('/payroll/run/{run}/confirm', [PayrollApiController::class, 'confirm'])->whereNumber('run');
+        Route::post('/payroll/item/{item}/pay', [PayrollApiController::class, 'pay'])->whereNumber('item');
 
         // 管理端：公司设置 / 打卡点位 / 备用金
         Route::get('/settings', [AdminApiController::class, 'settings']);

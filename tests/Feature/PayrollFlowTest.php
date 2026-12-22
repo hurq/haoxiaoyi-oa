@@ -183,6 +183,54 @@ class PayrollFlowTest extends TestCase
         $this->get('/payroll')->assertForbidden();
     }
 
+    public function test_manual_days_prorates_by_month_workdays(): void
+    {
+        [, $emp] = $this->makeEmployee('13733330011', '手动工', 4400);
+        // 上月无人打卡，人工指定实际计薪 10 天：日薪 = 4400 / 当月应出勤(23) = 191.30，应发 ≈ 1913.00
+        $c = $this->pay->computeItem($emp, $this->settings, '2026-11', 0, 10.0);
+        $this->assertSame(10.0, (float) $c['days_actual']);
+        $this->assertEqualsWithDelta(1913.00, (float) $c['gross'], 0.05);
+
+        // 指定为全勤天数 → 拿满整月 + 满勤奖
+        $f = $this->pay->computeItem($emp, $this->settings, '2026-11', 0, (float) $c['days_expected']);
+        $this->assertTrue($f['full_attendance']);
+        $this->assertEqualsWithDelta(4500.0, (float) $f['gross'], 0.05);
+    }
+
+    public function test_set_item_days_endpoint_recomputes_and_persists(): void
+    {
+        [$boss] = $this->makeEmployee('13733330012', '手动老板', 4400);
+        $boss->roles()->sync(Role::withoutGlobalScopes()->where('company_id', $this->company->id)->where('slug', 'owner')->first()->id);
+        $this->signIn($boss);
+
+        $this->post('/payroll/generate', ['period' => '2026-11'])->assertRedirect();
+        $run = PayrollRun::withoutGlobalScopes()->where('period', '2026-11')->first();
+        $item = $run->items()->first();
+        $this->post('/payroll/item/' . $item->id . '/days', ['days' => 10]);
+        $item->refresh();
+        $this->assertSame(10.0, (float) $item->manual_days);
+        $this->assertEqualsWithDelta(1913.00, (float) $item->gross, 0.05);
+
+        // 还原：置空 → 恢复按打卡自动核算
+        $this->post('/payroll/item/' . $item->id . '/days', ['days' => '']);
+        $item->refresh();
+        $this->assertNull($item->manual_days);
+    }
+
+    public function test_manual_base_overrides_structure_wage(): void
+    {
+        [, $emp] = $this->makeEmployee('13733330013', '调薪工', 4400);
+        // 上月按 3500 算：整月在职无旷工 → 应发=3500（覆盖结构里的 4400）
+        $c = $this->pay->computeItem($emp, $this->settings, '2026-11', 0, null, 3500.0);
+        $this->assertEqualsWithDelta(3500.0, (float) $c['base_wage'], 0.01);
+        $this->assertEqualsWithDelta(3500.0, (float) $c['gross'], 0.01);
+
+        // 调薪 3800 且只上 10 天：日薪=3800/23=165.22，应发≈1652.17
+        $d = $this->pay->computeItem($emp, $this->settings, '2026-11', 0, 10.0, 3800.0);
+        $this->assertEqualsWithDelta(3800.0, (float) $d['base_wage'], 0.01);
+        $this->assertEqualsWithDelta(1652.17, (float) $d['gross'], 0.05);
+    }
+
     public function test_mine_hides_company_social_portion(): void
     {
         [$u, $emp] = $this->makeEmployee('13733330010', '郑十一', 4400);

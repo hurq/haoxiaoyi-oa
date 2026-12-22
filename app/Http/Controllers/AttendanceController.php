@@ -42,8 +42,11 @@ class AttendanceController extends Controller
         $pointsTotal = $this->service->points($emp);
         $rank = $this->service->monthRank($emp);
         $restTip = $this->service->restTip($emp);
+        $cs = $this->service->settings($emp);
+        $outdoorEnabled = (bool) ($cs->allow_outdoor_punch && $emp->outdoor_allowed);
+        $targets = array_map(fn ($t) => ['lat' => (float) $t['lat'], 'lng' => (float) $t['lng'], 'radius' => (int) $t['radius']], $this->service->punchTargets($emp));
 
-        return view('attendance.today', compact('emp', 'date', 'punches', 'daily', 'hasIn', 'summary', 'week', 'streak', 'monthAttended', 'moods', 'todayMood', 'greeting', 'pointsTotal', 'rank', 'restTip'));
+        return view('attendance.today', compact('emp', 'date', 'punches', 'daily', 'hasIn', 'summary', 'week', 'streak', 'monthAttended', 'moods', 'todayMood', 'greeting', 'pointsTotal', 'rank', 'restTip', 'outdoorEnabled', 'targets'));
     }
 
     public function punch(Request $request)
@@ -239,6 +242,21 @@ class AttendanceController extends Controller
         \App\Support\Audit::record($request->user(), 'attendance.punch_fix', 'punch_record', $punch->id,
             ['op' => 'delete', 'employee' => $emp->name ?? '', 'date' => $punch->work_date->toDateString()], $request->ip());
         return back()->with('status', '打卡记录已删除并重算当日考勤');
+    }
+
+    public function outdoor(Request $request)
+    {
+        $month = $request->get('month', Carbon::now()->format('Y-m'));
+        $empIds = DataScope::employees($request->user())->pluck('id');
+
+        $rows = PunchRecord::whereIn('employee_id', $empIds)
+            ->where('source', 'outdoor')
+            ->whereRaw("DATE_FORMAT(work_date, '%Y-%m') = ?", [$month])
+            ->with('employee.department')
+            ->orderByDesc('at')
+            ->get();
+
+        return view('attendance.outdoor', compact('rows', 'month'));
     }
 
     private function fixValidate(Request $request): array

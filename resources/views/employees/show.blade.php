@@ -15,13 +15,49 @@
  </div>
  <div class="muted" style="font-size:13px;margin-top:8px;">
  {{ optional($employee->department)->name ?? '未分配' }}｜{{ $employee->position ?? '—' }}｜{{ $employee->phone }}<br>入职 {{ optional($employee->entry_date)->format('Y-m-d') }}｜试用期 {{ $employee->probation_months }}月｜
- 社保 {{ $employee->has_social_insurance?'有':'无' }}｜账户 {{ optional($employee->user)->status ?? '—' }}
+  社保 {{ $employee->has_social_insurance?'有':'无' }}｜账户 {{ ['active'=>'正常','locked'=>'锁定','disabled'=>'已停用'][$employee->user->status] ?? '未开通' }}
  </div>
- </div>
+  </div>
 
- @can('employee.manage')
- <div class="card" style="margin-bottom:14px;">
- <div class="label">劳动合同扫描归档</div>
+  @can('employee.manage')
+  <div class="card" style="margin-bottom:14px;">
+  <div class="label">编辑基本资料</div>
+  <form method="POST" action="{{ route('employees.update',$employee->id) }}">
+    @csrf
+    <div class="grid">
+      <div class="field"><label class="label">姓名</label><input class="input" type="text" name="name" value="{{ $employee->name }}" required></div>
+      <div class="field"><label class="label">入职日期</label><input class="input" type="date" name="entry_date" value="{{ optional($employee->entry_date)->format('Y-m-d') }}"></div>
+      <div class="field"><label class="label">职位</label><input class="input" type="text" name="position" value="{{ $employee->position }}"></div>
+      <div class="field"><label class="label">部门</label>
+        <select class="input" name="department_id">
+          <option value="">未分配</option>
+          @foreach($departments as $d)
+          <option value="{{ $d->id }}" @if($d->id==$employee->department_id) selected @endif>{{ $d->name }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="field"><label class="label">用工类型</label>
+        <select class="input" name="employment_type">
+          @foreach(['probation'=>'试用期','full_time'=>'正式','intern'=>'实习','labor_dispatch'=>'劳务派遣'] as $k=>$v)
+          <option value="{{ $k }}" @if($employee->employment_type===$k) selected @endif>{{ $v }}</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="field"><label class="label">医社保</label>
+        <label style="font-weight:normal;display:inline-flex;align-items:center;gap:6px;margin-top:8px;">
+          <input type="checkbox" name="has_social_insurance" value="1" @if($employee->has_social_insurance) checked @endif>该员工缴纳医社保
+        </label>
+      </div>
+    </div>
+    <button class="btn" style="width:auto;padding:8px 18px;margin-top:6px;">保存资料</button>
+    <span class="muted" style="font-size:12px;margin-left:8px;">改入职日期会影响考勤应出勤起算与薪资起始，保存后相关月份请重新核算。</span>
+  </form>
+  </div>
+  @endcan
+
+  @can('employee.manage')
+  <div class="card" style="margin-bottom:14px;">
+  <div class="label">劳动合同扫描归档</div>
  @if($employee->contract_status==='signed')
  <div class="muted" style="font-size:13px;margin-bottom:8px;">已归档：{{ $employee->contract_start?->format('Y-m-d') }} ~ {{ $employee->contract_end?->format('Y-m-d') ?: '无固定期限' }}
  @if($employee->contract_scan_path)｜<a href="{{$employee->contract_scan_path}}" target="_blank">查看扫描件</a>@endif</div>
@@ -79,7 +115,12 @@
  <form method="POST" action="{{ route('employees.regularize',$employee->id) }}">@csrf<label class="label">转正日期</label><div class="row"><input class="input" type="date" name="regularization_date" value="{{ date('Y-m-d') }}"><button class="btn" style="width:auto;margin-left:6px;">转正</button></div></form>
  <form method="POST" action="{{ route('employees.transfer',$employee->id) }}">@csrf<label class="label">调动部门</label><div class="row"><select class="input" name="department_id">@foreach($departments as $d)<option value="{{$d->id}}" @if($d->id==$employee->department_id) selected @endif>{{$d->name}}</option>@endforeach</select><button class="btn" style="width:auto;margin-left:6px;">调动</button></div></form>
  <form method="POST" action="{{ route('employees.reset',$employee->id) }}">@csrf<label class="label">密码</label><button class="btn btn-ghost">重置为手机后6位</button></form>
- <form method="POST" action="{{ route('employees.resign',$employee->id) }}" onsubmit="return confirm('确认离职并关闭该员工账户？');">@csrf<label class="label">离职</label><div class="row"><input class="input" type="date" name="resignation_date" value="{{ date('Y-m-d') }}"><button class="btn" style="width:auto;margin-left:6px;background:var(--danger);">离职关账</button></div></form>
+ <form method="POST" action="{{ route('employees.outdoor',$employee->id) }}">@csrf<label class="label">外勤打卡</label><div class="row"><label style="font-weight:normal;display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" name="outdoor_allowed" value="1" @if($employee->outdoor_allowed) checked @endif>允许该成员外勤打卡</label><button class="btn" style="width:auto;margin-left:6px;">保存</button></div></form>
+  @if($employee->status==='resigned' || $employee->status==='closed')
+  <form method="POST" action="{{ route('employees.reinstate',$employee->id) }}" onsubmit="return confirm('确认恢复该员工在职并重新开启登录账户？');">@csrf<label class="label">恢复在职</label><div class="row"><button class="btn" style="width:auto;margin-left:6px;background:var(--green-700,#15803d);">恢复在职 · 开启账户</button></div></form>
+  @else
+  <form method="POST" action="{{ route('employees.resign',$employee->id) }}" onsubmit="return confirm('确认离职并关闭该员工账户？');">@csrf<label class="label">离职</label><div class="row"><input class="input" type="date" name="resignation_date" value="{{ date('Y-m-d') }}"><button class="btn" style="width:auto;margin-left:6px;background:var(--danger);">离职关账</button></div></form>
+  @endif
  </div>
  </div>
  @endcan

@@ -20,7 +20,7 @@
  <td class="muted">{{ optional($e->department)->name ?? '—' }}</td>
  <td>{{ $att }}</td>
  <td>{{ $full }}</td>
- <td>{{ $late>0? ('<span class=pill-warn>'.$late.'</span>'):$late }}</td>
+ <td>@if($late>0)<span class="pill pill-warn">{{ $late }}</span>@else{{ $late }}@endif</td>
  <td>{{ $abs }}</td>
  </tr>
  @empty

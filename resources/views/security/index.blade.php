@@ -42,7 +42,7 @@
  <td><span class="pill {{ $g->success?'pill-ok':'pill-bad' }}">{{ $g->success?'成功':($g->fail_reason ?? '失败') }}</span></td>
  <td class="muted">{{ $g->device_type }}/{{ $g->browser }}/{{ $g->os }}</td>
  <td class="muted">{{ $g->ip }}</td>
- <td>{{ $g->is_anomalous? ('<span class="pill pill-warn">'.$g->anomaly_reason.'</span>') : '—' }}</td>
+ <td>@if($g->is_anomalous)<span class="pill pill-warn">{{ $g->anomaly_reason }}</span>@else —@endif</td>
  </tr>
  @empty
  <tr><td colspan="6" class="muted center">无记录</td></tr>

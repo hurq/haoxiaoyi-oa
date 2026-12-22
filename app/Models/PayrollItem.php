@@ -11,7 +11,7 @@ class PayrollItem extends Model
 
     protected $fillable = [
         'company_id', 'run_id', 'employee_id', 'period',
-        'days_expected', 'days_actual', 'full_attendance',
+        'days_expected', 'days_actual', 'manual_days', 'manual_base', 'manual_net', 'manual_gross', 'full_attendance',
         'base_wage', 'attendance_bonus', 'post_allowance', 'commission', 'overtime_pay', 'other_add',
         'attendance_deduct', 'leave_deduct',
         'gross', 'social_personal', 'social_company', 'tax', 'net',
@@ -23,6 +23,10 @@ class PayrollItem extends Model
         'full_attendance' => 'boolean',
         'days_expected' => 'decimal:1',
         'days_actual' => 'decimal:1',
+        'manual_days' => 'decimal:1',
+        'manual_base' => 'decimal:2',
+        'manual_net' => 'decimal:2',
+        'manual_gross' => 'decimal:2',
         'base_wage' => 'decimal:2',
         'attendance_bonus' => 'decimal:2',
         'post_allowance' => 'decimal:2',

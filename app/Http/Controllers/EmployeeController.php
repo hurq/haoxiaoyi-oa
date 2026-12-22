@@ -51,6 +51,7 @@ class EmployeeController extends Controller
             'entry_date' => ['nullable', 'date'],
             'employment_type' => ['nullable', 'in:probation,full_time,intern,labor_dispatch'],
             'has_social_insurance' => ['nullable', 'boolean'],
+            'outdoor_allowed' => ['nullable', 'boolean'],
         ], [], ['name' => '姓名', 'department_id' => '部门', 'manager_employee_id' => '直属上级']);
         if ($data['department_id'] ?? null) {
             $ok = Department::withoutGlobalScopes()->where('id', $data['department_id'])->where('company_id', $cid)->exists();
@@ -61,10 +62,21 @@ class EmployeeController extends Controller
             if (!$ok) { unset($data['manager_employee_id']); }
         }
         $data['has_social_insurance'] = $request->has('has_social_insurance');
+        $data['outdoor_allowed'] = $request->has('outdoor_allowed');
         $employee->update(array_filter($data, fn ($v) => $v !== null, ARRAY_FILTER_USE_BOTH));
         \App\Support\Audit::record($request->user(), 'employee.update_basic', 'employee', $employee->id,
             array_keys($data), $request->ip());
         return back()->with('status', '员工资料已更新');
+    }
+
+    /** 按人员授权外勤打卡 */
+    public function setOutdoor(Request $request, Employee $employee)
+    {
+        $this->assertVisible($request, $employee);
+        $employee->outdoor_allowed = $request->has('outdoor_allowed');
+        $employee->save();
+        \App\Support\Audit::record($request->user(), 'employee.outdoor', 'employee', $employee->id, ['outdoor_allowed' => $employee->outdoor_allowed], $request->ip());
+        return back()->with('status', $employee->outdoor_allowed ? '已允许该成员外勤打卡' : '已取消该成员外勤打卡');
     }
 
     public function create(Request $request)
@@ -198,6 +210,13 @@ class EmployeeController extends Controller
         $date = $request->get('resignation_date') ? Carbon::parse($request->get('resignation_date')) : Carbon::today();
         $this->service->resign($employee, $date, $request->user()->id);
         return back()->with('status', '已离职，账户已关闭');
+    }
+
+    public function reinstate(Request $request, Employee $employee)
+    {
+        $this->assertVisible($request, $employee);
+        $this->service->reinstate($employee, $request->user()->id);
+        return back()->with('status', '已恢复在职，账户已重新开启');
     }
 
     public function archiveContract(Request $request, Employee $employee)

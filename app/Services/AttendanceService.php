@@ -96,6 +96,15 @@ class AttendanceService
                 $status = 'rejected';
                 $reject = '超出打卡范围(最近点位' . $distance . '米)';
             }
+        } elseif ($source === 'outdoor') {
+            // 外勤打卡：需"公司允许外勤 + 该员工被授权"同时满足；通过后不受围栏约束
+            if (!$s->allow_outdoor_punch) {
+                $status = 'rejected';
+                $reject = '公司未开启外勤打卡';
+            } elseif (!$emp->outdoor_allowed) {
+                $status = 'rejected';
+                $reject = '你未被授权外勤打卡';
+            }
         }
 
         $rec = PunchRecord::create([

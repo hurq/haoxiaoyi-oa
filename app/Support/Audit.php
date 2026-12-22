@@ -25,6 +25,7 @@ class Audit
         'roles.update' => '修改角色权限',
         'payroll.generate' => '生成薪资核算',
         'payroll.confirm' => '确认锁定工资条',
+        'payroll.unlock' => '解锁工资条',
         'payroll.pay' => '发放工资',
         'reserve.approve' => '备用金审批通过',
         'reserve.reject' => '备用金审批驳回',

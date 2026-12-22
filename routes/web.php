@@ -76,6 +76,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/attendance/team', [AttendanceController::class, 'team'])->middleware('permission:attendance.view')->name('attendance.team');
     Route::get('/attendance/calendar', [AttendanceController::class, 'calendar'])->middleware('permission:attendance.view')->name('attendance.calendar');
     Route::get('/attendance/day-detail', [AttendanceController::class, 'dayDetail'])->middleware('permission:attendance.view')->name('attendance.day');
+    Route::get('/attendance/outdoor', [AttendanceController::class, 'outdoor'])->middleware('permission:attendance.view')->name('attendance.outdoor');
 
     // —— 管理员代维护打卡 ——
     Route::middleware('permission:attendance.fix')->group(function () {
@@ -113,7 +114,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/payroll/structures', [PayrollController::class, 'saveStructures'])->middleware('permission:payroll.manage')->name('payroll.structures.save');
     Route::get('/payroll/run/{run}', [PayrollController::class, 'show'])->middleware('permission:payroll.view.company')->name('payroll.show');
     Route::post('/payroll/run/{run}/confirm', [PayrollController::class, 'confirm'])->middleware('permission:payroll.manage')->name('payroll.confirm');
+    Route::post('/payroll/run/{run}/unconfirm', [PayrollController::class, 'unconfirm'])->middleware('permission:payroll.manage')->name('payroll.unconfirm');
     Route::post('/payroll/item/{item}/pay', [PayrollController::class, 'pay'])->middleware('permission:payroll.manage')->name('payroll.pay');
+    Route::post('/payroll/run/{run}/pay-all', [PayrollController::class, 'payAll'])->middleware('permission:payroll.manage')->name('payroll.payall');
+    Route::post('/payroll/item/{item}/days', [PayrollController::class, 'setItemDays'])->middleware('permission:payroll.manage')->name('payroll.item.days');
+    Route::post('/payroll/run/{run}/set-full', [PayrollController::class, 'setRunFull'])->middleware('permission:payroll.manage')->name('payroll.run.full');
     Route::get('/payroll/mine', [PayrollController::class, 'mine'])->middleware('permission:payroll.view.own')->name('payroll.mine');
 
     // —— 费用报销 ——
@@ -160,9 +165,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/employees/create', [EmployeeController::class, 'create'])->name('employees.create');
         Route::post('/employees', [EmployeeController::class, 'store'])->name('employees.store');
         Route::post('/employees/{employee}/update-basic', [EmployeeController::class, 'updateBasic'])->name('employees.update');
+        Route::post('/employees/{employee}/outdoor', [EmployeeController::class, 'setOutdoor'])->name('employees.outdoor');
         Route::post('/employees/{employee}/regularize', [EmployeeController::class, 'regularize'])->name('employees.regularize');
         Route::post('/employees/{employee}/transfer', [EmployeeController::class, 'transfer'])->name('employees.transfer');
         Route::post('/employees/{employee}/resign', [EmployeeController::class, 'resign'])->name('employees.resign');
+        Route::post('/employees/{employee}/reinstate', [EmployeeController::class, 'reinstate'])->name('employees.reinstate');
         Route::post('/employees/{employee}/contract', [EmployeeController::class, 'archiveContract'])->name('employees.contract');
         Route::post('/employees/{employee}/reset-password', [EmployeeController::class, 'resetPassword'])->name('employees.reset');
         Route::post('/employees/{employee}/files', [EmployeeController::class, 'storeFile'])->name('employees.file.store');

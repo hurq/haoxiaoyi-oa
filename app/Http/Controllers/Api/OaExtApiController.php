@@ -49,6 +49,7 @@ class OaExtApiController extends Controller
         if ($emp) {
             $out['today'] = $this->attendance->todaySummary($emp);
             $out['week'] = $this->attendance->week($emp);
+            $out['streak'] = $this->attendance->streak($emp);
             $out['moods'] = AttendanceService::MOODS;
             $out['employee'] = ['id' => $emp->id, 'no' => $emp->employee_no, 'position' => $emp->position];
         }
@@ -63,6 +64,7 @@ class OaExtApiController extends Controller
             'team' => $this->can($request, 'attendance.view') && $this->u($request)->dataScope() !== 'self',
             'employee_view' => $this->can($request, 'employee.view'),
             'employee_manage' => $this->can($request, 'employee.manage'),
+            'payroll' => $this->can($request, 'payroll.manage') || $this->can($request, 'payroll.view.company'),
             'settings' => $this->can($request, 'system.settings'),
             'locations' => $this->can($request, 'attendance.manage'),
             'reserve' => $this->can($request, 'reserve.apply'),
@@ -246,6 +248,48 @@ class OaExtApiController extends Controller
                 'last_out' => ($d && $d->last_out) ? Carbon::parse($d->last_out)->format('H:i') : null, 'late_minutes' => $d?->late_minutes ?? 0];
         })->sortBy([['status', 'asc'], ['name', 'asc']])->values();
         return $this->ok(['date' => $date, 'items' => $rows, 'total' => $rows->count()]);
+    }
+
+    /** GET /api/v1/attendance/member?employee_id=&month=&date=  某成员具体考勤（当日打卡流水 + 当月概览） */
+    public function memberAttendance(Request $request)
+    {
+        if (!$this->can($request, 'attendance.view')) return $this->fail('无权查看', 4031, 200);
+        $u = $this->u($request);
+        if ($u->dataScope() === 'self') return $this->fail('仅本人考勤', 4032);
+        $eid = (int) $request->get('employee_id');
+        if (!$eid) return $this->fail('缺少员工', 4003);
+        if (!DataScope::employees($u)->pluck('id')->contains($eid)) return $this->fail('无权查看该员工', 4031);
+        $emp = Employee::find($eid);
+        if (!$emp) return $this->fail('员工不存在', 4004);
+        $month = $request->get('month', Carbon::now()->format('Y-m'));
+        $date = $request->get('date', Carbon::today()->toDateString());
+
+        $monthDays = AttendanceDaily::where('employee_id', $eid)
+            ->whereRaw("DATE_FORMAT(work_date, '%Y-%m') = ?", [$month])->orderBy('work_date')->get()
+            ->map(fn ($d) => [
+                'date' => $d->work_date->format('Y-m-d'), 'status' => $d->status,
+                'first_in' => $d->first_in ? Carbon::parse($d->first_in)->format('H:i') : null,
+                'last_out' => $d->last_out ? Carbon::parse($d->last_out)->format('H:i') : null,
+                'work_minutes' => (int) $d->work_minutes, 'late_minutes' => (int) ($d->late_minutes ?? 0),
+            ])->all();
+        $stat = ['work' => 0, 'late' => 0, 'early' => 0, 'absent' => 0, 'leave' => 0];
+        foreach ($monthDays as $d) {
+            if (in_array($d['status'], ['normal', 'late', 'early', 'late_early', 'missing_in', 'missing_out'], true) && $d['first_in']) $stat['work']++;
+            if ($d['status'] === 'late' || $d['status'] === 'late_early') $stat['late']++;
+            if ($d['status'] === 'early' || $d['status'] === 'late_early') $stat['early']++;
+            if ($d['status'] === 'absent') $stat['absent']++;
+            if ($d['status'] === 'leave') $stat['leave']++;
+        }
+        $punches = \App\Models\PunchRecord::where('employee_id', $eid)->where('work_date', $date)->orderBy('at')->get()
+            ->map(fn ($p) => [
+                'id' => $p->id, 'type' => $p->type, 'time' => Carbon::parse($p->at)->format('H:i:s'),
+                'source' => $p->source, 'status' => $p->status, 'distance_m' => $p->distance_m,
+                'in_range' => (bool) $p->in_range, 'remark' => $p->remark,
+            ])->all();
+        return $this->ok([
+            'employee' => ['id' => $emp->id, 'name' => $emp->name, 'position' => $emp->position, 'employee_no' => $emp->employee_no],
+            'date' => $date, 'month' => $month, 'punches' => $punches, 'days' => $monthDays, 'stat' => $stat,
+        ]);
     }
 
     // ===================== 费用报销 =====================

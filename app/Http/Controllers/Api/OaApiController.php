@@ -52,6 +52,8 @@ class OaApiController extends Controller
             'mood' => $daily->mood ?? null,
             'work_minutes' => $daily->work_minutes ?? 0,
             'late_minutes' => $daily->late_minutes ?? 0,
+            'outdoor_enabled' => (bool) ($this->attendance->settings($emp)->allow_outdoor_punch && $emp->outdoor_allowed),
+            'targets' => array_map(fn ($t) => ['lat' => (float) $t['lat'], 'lng' => (float) $t['lng'], 'radius' => (int) $t['radius']], $this->attendance->punchTargets($emp)),
         ]);
     }
 

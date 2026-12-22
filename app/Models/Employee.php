@@ -15,7 +15,7 @@ class Employee extends Model
         'company_id', 'user_id', 'department_id', 'manager_employee_id', 'employee_no',
         'name', 'phone', 'id_card', 'gender', 'position', 'bank_account', 'bank_name',
         'entry_date', 'probation_months', 'regularization_date', 'resignation_date',
-        'status', 'employment_type',
+        'status', 'employment_type', 'outdoor_allowed',
         'contract_status', 'contract_type', 'contract_start', 'contract_end',
         'contract_scan_path', 'contract_signed_at',
         'has_social_insurance', 'insurance_start_month', 'meta',
@@ -29,6 +29,7 @@ class Employee extends Model
         'contract_end' => 'date',
         'contract_signed_at' => 'datetime',
         'has_social_insurance' => 'boolean',
+        'outdoor_allowed' => 'boolean',
         'insurance_start_month' => 'date',
         'meta' => 'array',
     ];

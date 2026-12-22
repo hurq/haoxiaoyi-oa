@@ -60,6 +60,7 @@
  <input type="hidden" name="lat" id="lat">
  <input type="hidden" name="lng" id="lng">
  <input type="hidden" name="mood" id="moodInput" value="{{ $todayMood }}">
+ <input type="hidden" name="source" id="punchSource" value="normal">
  <button class="punchbtn {{ $nextType==='in'?'in':'out' }}" id="punchBtn" type="submit">
  <span class="ptitle">{{ $nextType==='in' ? '上班打卡' : '下班打卡' }}</span>
  <span class="psub">{{ $nextType==='in' ? '轻触开始今天' : '辛苦了，记录一下' }}</span>
@@ -174,14 +175,19 @@ function setMood(i){
 (function(){
  function tick(){ var d=new Date(); document.getElementById('clock').textContent=d.toTimeString().slice(0,8); }
  tick(); setInterval(tick,1000);
- var geo=document.getElementById('geo'), btn=document.getElementById('punchBtn');
- if(!navigator.geolocation){ geo.textContent='本设备不支持定位，请改用外勤打卡'; btn.disabled=true; return; }
- navigator.geolocation.getCurrentPosition(function(pos){
- document.getElementById('lat').value=pos.coords.latitude;
- document.getElementById('lng').value=pos.coords.longitude;
- geo.textContent='定位成功 精度约'+Math.round(pos.coords.accuracy)+'m';
- geo.style.color='var(--green-700)';
- }, function(err){
+  var geo=document.getElementById('geo'), btn=document.getElementById('punchBtn');
+  var TARGETS=@json($targets), OUTDOOR={{ $outdoorEnabled ? 'true' : 'false' }};
+  function _d(a,b,c,d){var R=6371000,r=Math.PI/180,dl=(c-a)*r,dn=(d-b)*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+  function _inR(la,lo){for(var i=0;i<TARGETS.length;i++){var t=TARGETS[i];if(_d(la,lo,t.lat,t.lng)<=t.radius)return true;}return false;}
+  function _applySrc(la,lo){var src=document.getElementById('punchSource');if(!src)return;if(_inR(la,lo)){src.value='normal';}else if(OUTDOOR){src.value='outdoor';var bt=document.querySelector('#punchBtn .ptitle');if(bt)bt.textContent='外勤打卡';geo.textContent='不在办公范围内 · 本次将外勤打卡';geo.style.color='#b26a00';}else{src.value='normal';}}
+  if(!navigator.geolocation){ geo.textContent='本设备不支持定位，'+(OUTDOOR?'点击按钮直接外勤打卡':'请改用外勤打卡'); if(!OUTDOOR) btn.disabled=true; return; }
+  navigator.geolocation.getCurrentPosition(function(pos){
+  document.getElementById('lat').value=pos.coords.latitude;
+  document.getElementById('lng').value=pos.coords.longitude;
+  if(_inR(pos.coords.latitude,pos.coords.longitude)){ geo.textContent='定位成功 精度约'+Math.round(pos.coords.accuracy)+'m'; geo.style.color='var(--green-700)'; }
+  _applySrc(pos.coords.latitude,pos.coords.longitude);
+  }, function(err){
+
  geo.textContent='定位失败：'+err.message+'（可在公司Wi-Fi下重试或补卡）';
  geo.style.color='var(--danger)';
  }, {enableHighAccuracy:true, timeout:8000, maximumAge:0});

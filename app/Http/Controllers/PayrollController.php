@@ -22,7 +22,9 @@ class PayrollController extends Controller
     public function index(Request $request)
     {
         $runs = PayrollRun::orderByDesc('period')->get();
-        return view('payroll.index', compact('runs'));
+        $cid = $this->resolveCompanyId($request);
+        $stats = $cid ? $this->service->paidStats($cid) : ['month_paid'=>0,'year_paid'=>0,'total_paid'=>0,'total_gross'=>0,'monthly'=>collect()];
+        return view('payroll.index', compact('runs', 'stats'));
     }
 
     public function generate(Request $request)
@@ -52,11 +54,20 @@ class PayrollController extends Controller
         return back()->with('status', '已确认，工资条锁定');
     }
 
+    public function unconfirm(Request $request, PayrollRun $run)
+    {
+        abort_if($run->status === 'paid', 400, '已发放，不能解锁');
+        $this->service->unconfirm($run);
+        \App\Support\Audit::record($request->user(), 'payroll.unlock', 'payroll_run', $run->id, ['period' => $run->period], $request->ip());
+        return back()->with('status', '已解锁，可重新核算');
+    }
+
     public function pay(Request $request, PayrollItem $item)
     {
-        $request->validate(['receipt' => ['required', 'file', 'max:5120', 'mimes:jpg,jpeg,png,pdf']], [], ['receipt' => '回单截图']);
+        // 凭证可选：可不上传回单直接标记发放
+        $request->validate(['receipt' => ['nullable', 'file', 'max:5120', 'mimes:jpg,jpeg,png,pdf']], [], ['receipt' => '回单截图']);
 
-        $path = null;
+        $path = $item->receipt_path;
         if ($request->hasFile('receipt')) {
             $dir = public_path('receipts');
             if (!is_dir($dir)) {
@@ -71,6 +82,49 @@ class PayrollController extends Controller
         \App\Support\Audit::record($request->user(), 'payroll.pay', 'payroll_item', $item->id,
             ['period' => $item->period, 'net' => $item->net], $request->ip());
         return back()->with('status', '已标记为已发工资');
+    }
+
+    public function payAll(Request $request, PayrollRun $run)
+    {
+        $n = $this->service->payAll($run);
+        \App\Support\Audit::record($request->user(), 'payroll.pay', 'payroll_run', $run->id,
+            ['period' => $run->period, 'count' => $n], $request->ip());
+        return back()->with('status', '本批 ' . $n . ' 人已标记发放');
+    }
+
+    public function setItemDays(Request $request, PayrollItem $item)
+    {
+        $data = $request->validate([
+            'days' => ['nullable', 'numeric', 'min:0', 'max:31'],
+            'base' => ['nullable', 'numeric', 'min:0'],
+            'net' => ['nullable', 'numeric', 'min:0'],
+            'gross' => ['nullable', 'numeric', 'min:0'],
+        ], [], ['days' => '计薪天数', 'base' => '当月底薪', 'net' => '实发金额', 'gross' => '应发金额']);
+        $daysRaw = $data['days'] ?? null;
+        $baseRaw = $data['base'] ?? null;
+        $netRaw = $data['net'] ?? null;
+        $grossRaw = $data['gross'] ?? null;
+        $days = ($daysRaw === null || $daysRaw === '') ? null : (float) $daysRaw;
+        $base = ($baseRaw === null || $baseRaw === '') ? null : (float) $baseRaw;
+        $net = ($netRaw === null || $netRaw === '') ? null : (float) $netRaw;
+        $gross = ($grossRaw === null || $grossRaw === '') ? null : (float) $grossRaw;
+        $this->service->setManualDays($item, $days, $base, $net, $gross);
+        \App\Support\Audit::record($request->user(), 'payroll.generate', 'payroll_item', $item->id,
+            ['period' => $item->period, 'manual_days' => $days, 'manual_base' => $base, 'manual_net' => $net], $request->ip());
+        $msg = [];
+        if ($net !== null) $msg[] = '实发按 ' . $net . ' 元';
+        if ($base !== null) $msg[] = '底薪按 ' . $base . ' 元';
+        if ($days !== null) $msg[] = '按 ' . $days . ' 天';
+        if (!$msg) $msg[] = '已恢复按打卡与薪资结构自动核算';
+        return back()->with('status', '已重算：' . implode('、', $msg));
+    }
+
+    public function setRunFull(Request $request, PayrollRun $run)
+    {
+        $n = $this->service->setRunFullAttendance($run);
+        \App\Support\Audit::record($request->user(), 'payroll.generate', 'payroll_run', $run->id,
+            ['period' => $run->period, 'full_attendance_count' => $n], $request->ip());
+        return back()->with('status', '已将 ' . $n . ' 人按全勤（应出勤天数）核算');
     }
 
     public function structures(Request $request)
@@ -116,6 +170,12 @@ class PayrollController extends Controller
         }
         $items = PayrollItem::where('employee_id', $emp->id)->where('status', '!=', 'draft')
             ->orderByDesc('period')->get();
-        return view('payroll.mine', compact('items'));
+        $paid = $items->where('status', 'paid');
+        $summary = [
+            'total_paid' => round((float) $paid->sum('net'), 2),
+            'year_paid' => round((float) $paid->filter(fn($i) => substr($i->period, 0, 4) === now()->format('Y'))->sum('net'), 2),
+            'count' => $paid->count(),
+        ];
+        return view('payroll.mine', compact('items', 'summary'));
     }
 }

@@ -148,6 +148,22 @@ class EmployeeService
         });
     }
 
+    /** 恢复在职：撤销误操作的离职关账，员工回到在职 + 账户恢复登录。 */
+    public function reinstate(Employee $emp, int $actorUserId): void
+    {
+        DB::transaction(function () use ($emp, $actorUserId) {
+            $emp->update(['status' => 'onboarded', 'resignation_date' => null]);
+            if ($emp->user_id) {
+                User::withoutGlobalScopes()->where('id', $emp->user_id)->update(['status' => 'active']);
+            }
+            AuditLog::withoutGlobalScopes()->create([
+                'company_id' => $emp->company_id, 'user_id' => $actorUserId, 'action' => 'employee.reinstate',
+                'subject_type' => 'employee', 'subject_id' => $emp->id, 'created_at' => now(),
+                'properties' => [],
+            ]);
+        });
+    }
+
     public function regularize(Employee $emp, Carbon $date, int $actorUserId): void
     {
         $emp->update(['employment_type' => 'full_time', 'regularization_date' => $date]);
